@@ -45,7 +45,7 @@ const cdp = await context.newCDPSession(page);
 const snap = async () => page.evaluate(() => {
   const e = window.experiment, cam = e.camera, t = e.lab.orbit.target;
   const dx = cam.position.x - t.x, dy = cam.position.y - t.y, dz = cam.position.z - t.z;
-  return { autoRotate: e.state().autoRotate, azimuth: +(Math.atan2(dx, dz) * 180 / Math.PI).toFixed(2), distance: +Math.hypot(dx, dy, dz).toFixed(2) };
+  return { autoRotate: e.state().autoRotate, shots: e.state().shots, azimuth: +(Math.atan2(dx, dz) * 180 / Math.PI).toFixed(2), distance: +Math.hypot(dx, dy, dz).toFixed(2) };
 });
 const touch = async (type, pts) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: pts.map(([x, y], i) => ({ x, y, id: i + 1, radiusX: 12, radiusY: 12, force: 1 })) });
 const before = await snap();
@@ -67,6 +67,7 @@ if (process.env.SHOT_DIR) await page.screenshot({ path: join(process.env.SHOT_DI
 
 const orbitOk = before.autoRotate === true && afterOrbit.autoRotate === false && Math.abs(afterOrbit.azimuth - before.azimuth) > 4;
 const pinchOk = Math.abs(afterPinch.distance - afterOrbit.distance) > 0.5;
-console.log(JSON.stringify({ url, before, afterOrbit, afterPinch, orbitOk, pinchOk, errors }, null, 2));
+const noAccidentalShot = before.shots === 0 && afterOrbit.shots === 0 && afterPinch.shots === 0; // drags and pinches must not loose the catapult
+console.log(JSON.stringify({ url, before, afterOrbit, afterPinch, orbitOk, pinchOk, noAccidentalShot, errors }, null, 2));
 await browser.close(); server.close();
-process.exit(errors.length || !orbitOk || !pinchOk ? 1 : 0);
+process.exit(errors.length || !orbitOk || !pinchOk || !noAccidentalShot ? 1 : 0);

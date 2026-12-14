@@ -35,7 +35,7 @@ export function mulFrame(frame, x, y, z, yaw = 0) {
 }
 
 export class Kit {
-  constructor() { this.buckets = new Map(); }
+  constructor() { this.buckets = new Map(); this.entity = 0; }
   add(bucket, geom, matrix, color) {
     if (geom.index) geom = geom.toNonIndexed();
     if (!geom.attributes.normal) geom.computeVertexNormals();
@@ -54,6 +54,9 @@ export class Kit {
     } else if (!geom.attributes.color) {
       geom.setAttribute("color", new THREE.BufferAttribute(new Float32Array(geom.attributes.position.count * 3).fill(1), 3));
     }
+    // every merged primitive remembers which destructible entity it belongs to (0 = never destroyed)
+    const eid = this.entity | 0;
+    geom.setAttribute("aEntity", new THREE.BufferAttribute(new Float32Array(geom.attributes.position.count).fill(eid), 1));
     if (matrix) geom.applyMatrix4(matrix);
     let arr = this.buckets.get(bucket);
     if (!arr) this.buckets.set(bucket, (arr = []));
@@ -69,8 +72,9 @@ export class Kit {
       for (const g of list) {
         if (!g.attributes.color) g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(1), 3));
         if (!g.attributes.uv) g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+        if (!g.attributes.aEntity) g.setAttribute("aEntity", new THREE.BufferAttribute(new Float32Array(g.attributes.position.count), 1));
         for (const k of Object.keys(g.attributes)) {
-          if (k !== "position" && k !== "normal" && k !== "uv" && k !== "color") g.deleteAttribute(k);
+          if (k !== "position" && k !== "normal" && k !== "uv" && k !== "color" && k !== "aEntity") g.deleteAttribute(k);
         }
       }
       const merged = list.length === 1 ? list[0] : mergeGeometries(list, false);
@@ -363,9 +367,53 @@ export function addWindow(kit, wf, ww, wh, rng, opts = {}) {
   }
 }
 
-export function createMaterials(tex) {
+// ---- destructible-entity shader hook ---------------------------------------------------------
+// Merged geometry carries an aEntity attribute. A 256x1 data texture holds 0 (alive) or 1
+// (destroyed) per entity; the injected discard hides a whole building in the colour pass and in
+// the custom depth material used by the shadow map. Nothing has to be re-merged to raze a town.
+export const ENTITY_TEXTURE_SIZE = 256;
+const ENTITY_V_HEAD = `attribute float aEntity;\nvarying float vEntity;`;
+const ENTITY_F_HEAD = `uniform sampler2D uDestroyed;\nvarying float vEntity;`;
+const ENTITY_DISCARD = `if (vEntity > 0.5 && texture2D(uDestroyed, vec2((vEntity + 0.5) / ${ENTITY_TEXTURE_SIZE}.0, 0.5)).r > 0.5) discard;`;
+function injectEntityShaders(shader, shared, depthOnly = false) {
+  shader.uniforms.uDestroyed = shared.uDestroyed;
+  shader.vertexShader = shader.vertexShader
+    .replace("#include <common>", `#include <common>\n${ENTITY_V_HEAD}`)
+    .replace("#include <begin_vertex>", `#include <begin_vertex>\nvEntity = aEntity;`);
+  shader.fragmentShader = shader.fragmentShader
+    .replace("#include <common>", `#include <common>\n${ENTITY_F_HEAD}`)
+    .replace("#include <clipping_planes_fragment>", `#include <clipping_planes_fragment>\n${ENTITY_DISCARD}`);
+}
+export function injectEntityDiscard(material, shared) {
+  if (!shared?.uDestroyed) return material;
+  material.onBeforeCompile = (shader) => injectEntityShaders(shader, shared, false);
+  material.customProgramCacheKey = () => "diorama-entity-discard-v1";
+  material.needsUpdate = true;
+  return material;
+}
+export function createEntityState() {
+  // RGBA bytes, one texel per entity; the red channel is 255 when destroyed (alpha is kept 255 too
+  // so no driver can premultiply the texel away)
+  const data = new Uint8Array(ENTITY_TEXTURE_SIZE * 4); // 0 = standing
+  const texture = new THREE.DataTexture(data, ENTITY_TEXTURE_SIZE, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
+  texture.minFilter = texture.magFilter = THREE.NearestFilter;
+  texture.generateMipmaps = false;
+  texture.unpackAlignment = 1;
+  texture.needsUpdate = true;
+  const shared = { data, texture, uDestroyed: { value: texture } };
+  shared.depthMat = makeEntityDepthMaterial(shared);
+  return shared;
+}
+export function makeEntityDepthMaterial(shared) {
+  const mat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  mat.onBeforeCompile = (shader) => injectEntityShaders(shader, shared, true);
+  mat.customProgramCacheKey = () => "diorama-entity-depth-v1";
+  return mat;
+}
+
+export function createMaterials(tex, destruction = null) {
   const std = (map, extra = {}) => new THREE.MeshStandardMaterial({ map, vertexColors: true, roughness: 0.92, metalness: 0, ...extra });
-  return {
+  const out = {
     plaster: std(tex.plaster, { roughness: 0.97 }),
     stone: std(tex.stone, { roughness: 0.94 }),
     roof: std(tex.roof, { roughness: 0.86 }),
@@ -378,4 +426,9 @@ export function createMaterials(tex) {
     glassNight: new THREE.MeshBasicMaterial({ vertexColors: true }),
     flameNight: new THREE.MeshBasicMaterial({ vertexColors: true }),
   };
+  if (destruction) {
+    for (const k of ["plaster", "stone", "roof", "timber", "painted", "glassDay", "glassNight"]) injectEntityDiscard(out[k], destruction);
+  }
+  return out;
 }
+export const DESTRUCTIBLE_BUCKETS = ["plaster", "stone", "roof", "timber", "painted", "glassDay", "glassNight"];

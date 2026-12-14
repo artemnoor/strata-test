@@ -43,6 +43,11 @@ export function addHouses(plan, kit, ctx) {
     const jetty = storeys > 1 && rng.chance(0.76);
     const stoneGround = rng.chance(0.36);
     const upperPlaster = rng.chance(0.24) ? plasterCol.clone().offsetHSL(0, rng.range(-0.05, 0.04), rng.range(-0.06, 0.04)) : plasterCol;
+    const eid = ctx.addEntity("house", {
+      x: h.x, z: h.z, y: baseY, r: Math.max(h.w, h.d) * 0.56, h: 2.05, hp: 1, label: "house",
+      colors: [plasterCol, upperPlaster, plinthCol, roofCol, timberCol, shutterCol],
+    });
+    kit.entity = eid;
 
     // stone plinth reaching well into the ground so nothing floats on the slope
     addBox(kit, "stone", h.w + 0.09, 0.48, h.d + 0.09, 0, -0.17, 0, 0, plinthCol, { frame: f, uvScale: 0.72 });
@@ -227,7 +232,7 @@ export function addHouses(plan, kit, ctx) {
       addBox(kit, "stone", 0.2, 0.045, 0.2, cx, topCh + 0.02, cz, 0, shade(chCol, 0.86), { frame: f, uvScale: 0.8 });
       addCyl(kit, "painted", 0.045, 0.058, 0.11, 6, cx, topCh + 0.09, cz, 0x7a5a47, { frame: f });
       if (ctx.smoke.length < 13 && rng.chance(0.42)) {
-        ctx.smoke.push({ pos: framePoint(f, cx, topCh + 0.17, cz), scale: rng.range(0.72, 1.02) });
+        ctx.smoke.push({ pos: framePoint(f, cx, topCh + 0.17, cz), scale: rng.range(0.72, 1.02), entity: eid });
       }
     }
 
@@ -245,6 +250,7 @@ export function addHouses(plan, kit, ctx) {
       }
       addBox(kit, "painted", 0.02, 0.07, 0.02, sx, 0.575, groundFrontZ + 0.25, 0, 0x2a2622, { frame: f });
     }
+    kit.entity = 0;
   }
 }
 
@@ -271,7 +277,9 @@ export function addFortifications(plan, kit, ctx) {
   const WALL_T = 0.33, WALL_H = 1.0;
   const gates = plan.gates;
 
-  // curtain wall: skip arcs where gatehouses and water gates stand
+  // curtain wall: skip arcs where gatehouses and water gates stand.
+  // Consecutive segments are grouped into ~16 breachable stretches, each its own entity.
+  const wallGroups = new Map();
   const N = 104;
   for (let i = 0; i < N; i++) {
     const a0 = (i / N) * TAU, a1 = ((i + 1) / N) * TAU, am = (a0 + a1) / 2;
@@ -289,6 +297,15 @@ export function addFortifications(plan, kit, ctx) {
     const len = Math.hypot(dx, dz), yaw = Math.atan2(-dz, dx);
     const baseY = plan.heightAt(mx, mz);
     const col = wallCol.clone().multiplyScalar(0.94 + 0.07 * Math.abs(Math.sin(i * 2.3)));
+    const gi = Math.floor(i / 4);
+    let wg = wallGroups.get(gi);
+    if (!wg) {
+      const id = ctx.addEntity("wall", { x: mx, z: mz, y: baseY, r: 0.95, h: 1.1, hp: 1, label: "wall", colors: [col, light, wallCol] });
+      wg = { id, n: 0 }; wallGroups.set(gi, wg);
+    }
+    kit.entity = wg.id;
+    const we = ctx.entities[wg.id];
+    wg.n++; we.x += (mx - we.x) / wg.n; we.z += (mz - we.z) / wg.n;
     addBox(kit, "stone", len + 0.035, WALL_H + 0.34, WALL_T, mx, baseY + (WALL_H - 0.34) / 2, mz, yaw, col, {});
     // wall walk
     addBox(kit, "stone", len, 0.035, 0.17, mx, baseY + WALL_H + 0.018, mz, yaw, light, {});
@@ -300,10 +317,15 @@ export function addFortifications(plan, kit, ctx) {
     // low inner parapet
     addBox(kit, "stone", len, 0.09, 0.07, mx - nx * (WALL_T / 2 - 0.03), baseY + WALL_H + 0.06, mz - nz * (WALL_T / 2 - 0.03), yaw, light, {});
   }
+  kit.entity = 0;
 
   // wall towers
   const wf = makeFrame(0, 0, 0, 0);
   for (const t of plan.towers) {
+    kit.entity = ctx.addEntity("tower", {
+      x: t.x, z: t.z, y: t.y, r: t.r * 1.45, h: t.h + 0.4, hp: 2, label: "tower",
+      colors: [wallCol, light, new THREE.Color(t.roofColor), 0x8e8374, 0xb6aa94],
+    });
     if (t.style === "round") {
       addRoundTower(kit, wf, t.x, t.z, t.y - 0.12, t.r, t.h, 0xb6aa94, { roof: t.roof, roofH: t.roofH, roofColor: t.roofColor, merlons: 10, seg: 12 });
     } else {
@@ -318,6 +340,7 @@ export function addFortifications(plan, kit, ctx) {
       addSlit(kit, sf, rng.chance(0.55));
     }
   }
+  kit.entity = 0;
 
   // gatehouses
   for (const g of gates) {
@@ -327,6 +350,12 @@ export function addFortifications(plan, kit, ctx) {
     const isRoofed = g.id === "front" || g.id === "back";
     const roofCol = g.id === "front" ? 0xa14b35 : 0x55616b;
     const panelTop = 1.16;
+    const gPal = ctx.heraldry.palettes[g.grand ? 0 : 1];
+    const eG = ctx.addEntity("gate", {
+      x: g.x, z: g.z, y: base, r: 1.12, h: 2.15, hp: 2, label: "gatehouse",
+      colors: ["#c0b49e", light, roofCol, gPal.p, gPal.m, "#b9ad97"],
+    });
+    kit.entity = eG;
     // arch panel spanning the passage
     addArchPanel(kit, "stone", ow + 0.62, panelTop + 0.2, 0.56, ow, 0.86, 0.5, 0, -0.2, 0, 0, 0xc0b49e, { frame: sf });
     addBox(kit, "stone", ow + 0.66, 0.09, 0.64, 0, panelTop + 0.02, 0, 0, light, { frame: sf });
@@ -371,14 +400,20 @@ export function addFortifications(plan, kit, ctx) {
       const s = -1;
       addCyl(kit, "painted", 0.016, 0.026, 0.72, 5, s * towerX, topY + 0.28, 0.04, 0x8b7b65, { frame: sf });
       addBlob(kit, "painted", 0.04, 0, s * towerX, topY + 0.66, 0.04, 1, 1, 1, 0xcaa24a, { frame: sf });
-      ctx.flags.push({ pos: framePoint(sf, s * towerX, topY + 0.62, 0.04), w: 0.56, h: 0.33, heraldry: g.id === "front" ? 0 : 1, phase: rng.range(0, 6) });
+      ctx.flags.push({ pos: framePoint(sf, s * towerX, topY + 0.62, 0.04), w: 0.56, h: 0.33, heraldry: g.id === "front" ? 0 : 1, phase: rng.range(0, 6), entity: eG });
     }
   }
+  kit.entity = 0;
 
   // water gates where the river slips under the wall
   for (const wg of plan.waterGates) {
     const yaw = Math.atan2(wg.dir.x, wg.dir.z);
     const sf = makeFrame(wg.x, -0.34, wg.z, yaw);
+    const wPal = ctx.heraldry.palettes[1];
+    kit.entity = ctx.addEntity("watergate", {
+      x: wg.x, z: wg.z, y: 0, r: 1.2, h: 2.2, hp: 2, label: "water gate",
+      colors: ["#bbb099", light, 0x55616b, 0xb8ac96, wPal.p, wPal.m],
+    });
     const ow = 2 * wg.halfW + 0.16, archH = ow / 2, openH = archH + 0.02, h = 1.36;
     const panelW = 2 * (wg.halfW + 0.86);
     addArchPanel(kit, "stone", panelW, h, 0.46, ow, openH, archH, 0, 0, 0, 0, 0xbbb099, { frame: sf });
@@ -404,6 +439,7 @@ export function addFortifications(plan, kit, ctx) {
     // a lit brazier niche over the arch
     addBlob(kit, "painted", 0.1, 1, 0, 1.14, 0.26, 1, 1.1, 0.4, C(ctx.heraldry.palettes[1].p), { frame: sf });
   }
+  kit.entity = 0;
 }
 
 function addSlit(kit, sf, lit) {

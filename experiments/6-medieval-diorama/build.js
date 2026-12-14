@@ -7,6 +7,7 @@ import { glslValue2 } from "../shared/noise.js";
 import {
   Kit, createMaterials, makeFrame, mulFrame, framePoint, addBox, addCyl, addCone, addBlob, addDisc,
   addGableRoof, triPrismX, triPrismZ, addRoundTower, ribbonGeometry, shade, pickWeighted, DENSITY, C, addWindow,
+  DESTRUCTIBLE_BUCKETS,
 } from "./geo.js";
 import { WORLD, PLAN_HELPERS } from "./layout.js";
 import { createTextures, makeHeraldry } from "./textures.js";
@@ -448,6 +449,11 @@ function addWindmill(plan, kit, ctx) {
   const f = makeFrame(wm.x, plan.heightAt(wm.x, wm.z), wm.z, wm.yaw);
   const cream = new THREE.Color("#e5d9c1"), stone = new THREE.Color("#b9ad97"), dark = new THREE.Color("#54463a"), oak = new THREE.Color("#5b3f2b");
   const roofCol = new THREE.Color(rng.pick(["#56616b", "#8f4635", "#4c5864"]));
+  const eMill = ctx.addEntity("windmill", {
+    x: wm.x, z: wm.z, y: plan.heightAt(wm.x, wm.z), r: 0.66, h: 2.7, hp: 2, label: "the windmill",
+    colors: [cream, stone, roofCol, oak, "#e9dfc8"],
+  });
+  kit.entity = eMill;
   // battered round tower
   addCyl(kit, "stone", 0.45, 0.5, 0.6, 12, 0, -0.1, 0, stone, { frame: f });
   addCyl(kit, "plaster", 0.3, 0.46, 1.5, 12, 0, 0.9, 0, cream, { frame: f });
@@ -482,8 +488,9 @@ function addWindmill(plan, kit, ctx) {
   }
   // flag pole and pennant on the cap
   addCyl(kit, "painted", 0.012, 0.018, 0.62, 5, 0, 2.3 + 0.3, 0, 0x8a7a63, { frame: f });
-  ctx.flags.push({ pos: framePoint(f, 0, 2.88, 0), w: 0.4, h: 0.24, heraldry: 2, phase: rng.range(0, 6) });
-  ctx.windmill = { x: wm.x, y: plan.heightAt(wm.x, wm.z), z: wm.z, yaw: wm.yaw, hub: framePoint(f, 0, 1.78, 0.4) };
+  ctx.flags.push({ pos: framePoint(f, 0, 2.88, 0), w: 0.4, h: 0.24, heraldry: 2, phase: rng.range(0, 6), entity: eMill });
+  ctx.windmill = { x: wm.x, y: plan.heightAt(wm.x, wm.z), z: wm.z, yaw: wm.yaw, hub: framePoint(f, 0, 1.78, 0.4), entity: eMill };
+  kit.entity = 0;
 }
 
 function buildSails(windmill, sailMat) {
@@ -534,6 +541,11 @@ function addMarket(plan, kit, ctx) {
   // town well with a little shingled roof
   const wf = makeFrame(mc.x, gy + 0.055, mc.z, 0.35);
   const stoneL = new THREE.Color("#cfc3ad"), stoneD = new THREE.Color("#9c907d"), oak = new THREE.Color("#5b3f2b");
+  const eWell = ctx.addEntity("well", {
+    x: mc.x, z: mc.z, y: gy, r: 0.46, h: 1.15, hp: 1, label: "the market well",
+    colors: [stoneL, stoneD, oak, 0x9e4a35, "#1f4952", "#c9a049"],
+  });
+  kit.entity = eWell;
   addCyl(kit, "stone", 0.36, 0.39, 0.25, 12, 0, 0.125, 0, stoneL, { frame: wf });
   addCyl(kit, "painted", 0.27, 0.27, 0.035, 12, 0, 0.255, 0, new THREE.Color("#1f4952"), { frame: wf });
   addCyl(kit, "stone", 0.31, 0.31, 0.045, 12, 0, 0.272, 0, stoneD, { frame: wf, open: true });
@@ -547,6 +559,7 @@ function addMarket(plan, kit, ctx) {
   addCyl(kit, "timber", 0.07, 0.06, 0.12, 8, 0, 0.43, 0.035, oak, { frame: wf });
   addGableRoof(kit, wf, 0.8, 0.48, 0.78, 0.22, "x", 0.05, new THREE.Color("#9e4a35"), new THREE.Color("#743526"));
   addBlob(kit, "painted", 0.04, 0, 0, 1.02, 0, 1, 1, 1, 0xc9a049, { frame: wf });
+  kit.entity = 0;
 
   // stalls in a ring, facing the well
   const fabricCols = ["#a73d35", "#d1a04a", "#3f6382", "#5b7d4d", "#7d4a6a", "#b45f3c", "#4f817f", "#c27a44"];
@@ -561,6 +574,10 @@ function addMarket(plan, kit, ctx) {
     const fab = new THREE.Color(fabricCols[(idx + Math.floor(rng.range(0, 3))) % fabricCols.length]);
     const cream = new THREE.Color("#eee0c4");
     const w = 0.64, d = 0.38;
+    kit.entity = ctx.addEntity("stall", {
+      x, z, y: baseY, r: 0.46, h: 0.95, hp: 1, label: "market stall",
+      colors: [fab, cream, "#7a5a3c", oak, "#a73d35", "#d1a04a", "#3f6382"],
+    });
     // trestle table
     addBox(kit, "timber", w, 0.06, d * 0.72, 0, 0.3, 0.02, 0, new THREE.Color("#7a5a3c"), { frame: sf, density: 1.3 });
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) addBox(kit, "timber", 0.038, 0.34, 0.038, sx * (w / 2 - 0.04), 0.17, 0.02 + sz * (d * 0.72 / 2 - 0.035), 0, oak, { frame: sf });
@@ -601,12 +618,18 @@ function addMarket(plan, kit, ctx) {
       addBox(kit, "timber", 0.2, 0.11, 0.15, w / 2 + 0.03, 0.11, d * 0.32, 0.2, new THREE.Color("#8b6947"), { frame: sf, density: 1.4 });
       for (let k = 0; k < 4; k++) addBlob(kit, "painted", 0.04, 0, w / 2 + 0.03 + (k - 1.5) * 0.045, 0.175, d * 0.32, 1, 0.9, 1, new THREE.Color(k % 2 ? "#c44c3a" : "#d48a3c"), { frame: sf });
     }
+    kit.entity = 0;
   });
 
   // bunting strung between four lantern posts around the square
+  const flagCols = ["#a73d35", "#d1a04a", "#3f6382", "#5b7d4d", "#eee0c4", "#7d4a6a"];
+  const eBunting = ctx.addEntity("bunting", {
+    x: mc.x, z: mc.z, y: gy + 0.05, r: 1.5, h: 1.1, hp: 1, label: "market bunting",
+    colors: flagCols.map((c) => new THREE.Color(c)).concat([new THREE.Color("#3a2e24")]),
+  });
+  kit.entity = eBunting;
   const postPts = [];
   for (const a of [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4]) postPts.push({ x: mc.x + Math.cos(a) * 1.74, z: mc.z + Math.sin(a) * 1.36 });
-  const flagCols = ["#a73d35", "#d1a04a", "#3f6382", "#5b7d4d", "#eee0c4", "#7d4a6a"];
   for (let e = 0; e < 4; e++) {
     const a = postPts[e], b = postPts[(e + 1) % 4];
     const len = Math.hypot(b.x - a.x, b.z - a.z), n = Math.floor(len / 0.16);
@@ -620,15 +643,23 @@ function addMarket(plan, kit, ctx) {
     }
   }
 
+  kit.entity = 0;
   // tall city banner pole tucked between stalls
   const pa = 0.43, px = mc.x + Math.cos(pa) * 1.82, pz = mc.z + Math.sin(pa) * 1.44;
   const py = plan.heightAt(px, pz) + 0.05;
+  const ePole = ctx.addEntity("pole", {
+    x: px, z: pz, y: py, r: 0.3, h: 1.95, hp: 1, label: "the city banner",
+    colors: ["#6b5038", "#c9a049", "#8f2f2b", "#e2b453"],
+  });
+  kit.entity = ePole;
   addCyl(kit, "timber", 0.03, 0.042, 1.86, 7, px, py + 0.93, pz, new THREE.Color("#6b5038"), { density: 1.3 });
   addBlob(kit, "painted", 0.065, 0, px, py + 1.92, pz, 1, 1, 1, 0xc9a049, {});
-  ctx.flags.push({ pos: new THREE.Vector3(px, py + 1.82, pz), w: 0.74, h: 0.44, heraldry: 2, phase: 1.7, main: true });
-  // town stocks / a bench by the well
+  ctx.flags.push({ pos: new THREE.Vector3(px, py + 1.82, pz), w: 0.74, h: 0.44, heraldry: 2, phase: 1.7, main: true, entity: ePole });
+  // town stocks / a bench by the well belong to the square's dressing
+  kit.entity = eBunting;
   addBox(kit, "timber", 0.52, 0.045, 0.16, mc.x - 0.15, gy + 0.36, mc.z - 1.22, 0.3, oak, {});
   for (const sx of [-1, 1]) addBox(kit, "stone", 0.12, 0.3, 0.14, mc.x - 0.15 + sx * 0.18, gy + 0.2, mc.z - 1.22, 0.3, stoneL, {});
+  kit.entity = 0;
 }
 
 // ================================================================================================
@@ -830,6 +861,70 @@ function addTorches(plan, kit, ctx) {
 }
 
 // ================================================================================================
+// the besieger's catapult (static chassis and ammo go into the merged buckets; the throwing arm is
+// a separate animated mesh built by siege.js)
+// ================================================================================================
+function addCatapult(plan, kit, ctx) {
+  kit.entity = 0;
+  const cat = plan.catapult;
+  const CAT_SCALE = 1.28;
+  const f = makeFrame(cat.x, cat.y, cat.z, cat.homeYaw);
+  f.m.multiply(new THREE.Matrix4().makeScale(CAT_SCALE, CAT_SCALE, CAT_SCALE));
+  const oak = new THREE.Color("#6b4c33"), oakD = new THREE.Color("#4f3826"), iron = new THREE.Color("#2f2b28");
+  // trampled earth pad under the engine, with a few paving stones
+  addDisc(kit, "dirt", 1.3, 1.3, 0, 0.045, 0, new THREE.Color("#b49b79"), { frame: f, density: 0.58, seg: 26 });
+  const prng = new Rng(`${plan.seed}:catapult-pad`);
+  for (let k = 0; k < 9; k++) {
+    const a = prng.range(0, TAU), rr = prng.range(0.75, 1.2);
+    addBox(kit, "cobble", prng.range(0.16, 0.28), 0.035, prng.range(0.12, 0.2), Math.cos(a) * rr, 0.062, Math.sin(a) * rr, prng.range(0, TAU), new THREE.Color("#a99c88"), { uvScale: 0.9 });
+  }
+  // chassis beams
+  for (const sx of [-1, 1]) addBox(kit, "timber", 0.14, 0.14, 2.0, sx * 0.42, 0.36, 0.02, 0, oak, { frame: f });
+  for (const zz of [-0.66, 0.0, 0.66]) addBox(kit, "timber", 1.02, 0.12, 0.15, 0, 0.35, zz, 0, oakD, { frame: f });
+  // four wheels on two axles
+  for (const zz of [-0.52, 0.52]) {
+    addCyl(kit, "timber", 0.055, 0.055, 1.2, 7, 0, 0.24, zz, oakD, { frame: f, rz: Math.PI / 2 });
+    for (const sx of [-1, 1]) {
+      addCyl(kit, "timber", 0.24, 0.24, 0.12, 12, sx * 0.53, 0.24, zz, oakD, { frame: f, rz: Math.PI / 2, density: 1.1 });
+      addCyl(kit, "painted", 0.25, 0.25, 0.03, 12, sx * 0.59, 0.24, zz, iron, { frame: f, rz: Math.PI / 2 });
+      addCyl(kit, "painted", 0.075, 0.075, 0.15, 8, sx * 0.57, 0.24, zz, iron, { frame: f, rz: Math.PI / 2 });
+    }
+  }
+  // A-frame uprights meeting at the pivot
+  for (const sx of [-1, 1]) {
+    addBox(kit, "timber", 0.1, 1.06, 0.1, sx * 0.35, 0.74, 0.15, 0, oak, { frame: f, rx: -0.34 });
+    addBox(kit, "timber", 0.1, 1.06, 0.1, sx * 0.35, 0.74, -0.15, 0, oak, { frame: f, rx: 0.34 });
+    // little diagonal knee braces
+    addBox(kit, "timber", 0.07, 0.56, 0.07, sx * 0.37, 0.62, 0.42, 0, oakD, { frame: f, rx: 0.78 });
+  }
+  // pivot axle, front stop beam and rear winch
+  addCyl(kit, "painted", 0.06, 0.06, 0.92, 8, 0, 1.07, 0, iron, { frame: f, rz: Math.PI / 2 });
+  addBox(kit, "timber", 0.92, 0.1, 0.12, 0, 0.78, 0.47, 0, oakD, { frame: f });
+  addBox(kit, "painted", 0.42, 0.12, 0.16, 0, 0.86, 0.47, 0, new THREE.Color("#8b7c5e"), { frame: f });
+  addCyl(kit, "timber", 0.09, 0.09, 0.58, 9, 0, 0.58, -0.76, oak, { frame: f, rz: Math.PI / 2 });
+  for (const sx of [-1, 1]) {
+    addBox(kit, "timber", 0.07, 0.7, 0.08, sx * 0.3, 0.68, -0.77, 0, oakD, { frame: f, rz: sx * 0.18 });
+    addBox(kit, "painted", 0.045, 0.045, 0.3, sx * 0.34, 0.58, -0.78, 0, iron, { frame: f });
+  }
+  addBox(kit, "timber", 0.05, 0.22, 0.05, 0.38, 0.72, -0.92, 0, oakD, { frame: f });
+  // a pile of stone shot, a barrel and a bucket beside the engine
+  for (const [bx, bz, br] of [[0.86, 0.34, 0.16], [1.03, 0.52, 0.15], [0.82, 0.62, 0.16], [1.18, 0.24, 0.14]]) {
+    addBlob(kit, "painted", br, 1, bx, 0.2, bz, 1, 0.95, 1, new THREE.Color("#8b8378"), { frame: f, shadeLo: 0.72, shadeHi: 1.05 });
+  }
+  addCyl(kit, "timber", 0.11, 0.125, 0.3, 9, -0.9, 0.19, 0.42, oak, { frame: f, density: 1.3 });
+  addCyl(kit, "timber", 0.085, 0.07, 0.16, 8, -0.82, 0.11, -0.45, oakD, { frame: f });
+  // small pennant on a stake so the engine reads from afar
+  addCyl(kit, "timber", 0.022, 0.03, 1.05, 5, -0.72, 0.54, -0.45, oakD, { frame: f });
+  addBox(kit, "painted", 0.34, 0.17, 0.02, -0.55, 1.0, -0.45, 0, C(ctx.heraldry.palettes[0].p), { frame: f });
+  addBox(kit, "painted", 0.34, 0.045, 0.024, -0.55, 1.0, -0.45, 0, C(ctx.heraldry.palettes[0].m), { frame: f });
+
+  ctx.catapult = {
+    x: cat.x, y: cat.y, z: cat.z, yawHome: cat.homeYaw, pivotY: 1.07 * CAT_SCALE, armLen: 1.5 * CAT_SCALE, scale: CAT_SCALE,
+    restAngle: -0.92, windAngle: -1.28, releaseAngle: 0.82,
+  };
+}
+
+// ================================================================================================
 // heraldic banners (vertex-shader cloth)
 // ================================================================================================
 const FLAG_VERT = /* glsl */`
@@ -885,17 +980,34 @@ function makeFlags(group, heraldry, specs, rng) {
 // ================================================================================================
 // assemble
 // ================================================================================================
-export function buildWorld(plan, textures) {
+export function buildWorld(plan, textures, entityState = null) {
   const seed = plan.seed;
   const group = new THREE.Group();
   group.name = "Hollowmere";
   const kit = new Kit();
-  const materials = createMaterials(textures);
+  const materials = createMaterials(textures, entityState);
   materials.dirt = new THREE.MeshStandardMaterial({ map: textures.ground, vertexColors: true, roughness: 1, metalness: 0 });
   materials.pasture = new THREE.MeshStandardMaterial({ map: textures.ground, vertexColors: true, roughness: 1, metalness: 0 });
 
   const heraldry = makeHeraldry(new Rng(`${seed}:heraldry`), textures);
-  const ctx = { smoke: [], flags: [], heraldry, torches: [], keepRocks: [] };
+  let nextEntityId = 1;
+  const ctx = {
+    smoke: [], flags: [], heraldry, torches: [], keepRocks: [],
+    entities: [null],
+    /** Register one destructible building / wall stretch; id 0 is reserved for immortal geometry. */
+    addEntity(kind, props = {}) {
+      const id = nextEntityId++;
+      if (id >= 256) throw new Error("diorama: more destructible entities than the 256-slot state texture");
+      const colors = (props.colors || []).map((c) => (c instanceof THREE.Color ? c.clone() : new THREE.Color(c)));
+      const hp = props.hp ?? 1;
+      const e = {
+        alive: true, ...props, id, kind, hp, maxHp: hp, label: props.label ?? kind,
+        r: props.r ?? 0.6, x: props.x ?? 0, z: props.z ?? 0, y: props.y ?? 0, h: props.h ?? 1.6, colors,
+      };
+      ctx.entities[id] = e;
+      return id;
+    },
+  };
 
   const terrain = buildTerrain(plan, group, textures, kit, ctx);
   addRoads(plan, kit);
@@ -909,7 +1021,9 @@ export function buildWorld(plan, textures) {
   addFortifications(plan, kit, ctx);
   addTrees(plan, kit, ctx);
   addProps(plan, kit, ctx);
+  addCatapult(plan, kit, ctx);
   addTorches(plan, kit, ctx);
+  kit.entity = 0;
   const water = buildWater(plan, group, ctx);
 
   const sailMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0, side: THREE.DoubleSide });
@@ -917,6 +1031,9 @@ export function buildWorld(plan, textures) {
   group.add(sails);
 
   const meshes = kit.build(materials, group);
+  if (entityState) {
+    for (const b of DESTRUCTIBLE_BUCKETS) if (meshes[b]) meshes[b].customDepthMaterial = entityState.depthMat;
+  }
   const flagSet = makeFlags(group, heraldry, ctx.flags, new Rng(`${seed}:wind`));
   if (meshes.glassNight) meshes.glassNight.visible = false;
   if (meshes.flameNight) meshes.flameNight.visible = false;
@@ -932,6 +1049,10 @@ export function buildWorld(plan, textures) {
   return {
     group, meshes, materials, heraldry, terrain, water, sails, flags: flagSet.flags, wind: flagSet.wind,
     smoke: ctx.smoke, torches: ctx.torches, waterfallBottom: ctx.waterfallBottom,
-    stats: { triangles: Math.round(tris), houses: plan.houses.length, fields: plan.fields.length, trees: plan.trees.length + plan.orchardTrees.length },
+    entities: ctx.entities, catapult: ctx.catapult,
+    stats: {
+      triangles: Math.round(tris), houses: plan.houses.length, fields: plan.fields.length,
+      trees: plan.trees.length + plan.orchardTrees.length, entities: ctx.entities.length - 1,
+    },
   };
 }

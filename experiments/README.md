@@ -39,14 +39,17 @@ kept, the before-shot is not. `hero.jpg`, `alt1.jpg`, `alt2.jpg` are the ones th
 
 For experiment 6 the harness gained `--width/--height`, `--seed`/`--query`, `--mobile` and `--gpu`
 (omit SwiftShader flags and use the real GPU when there is one). `experiments/tools/diorama-touch.mjs`
-drives real CDP touch events on a 390×844 phone page. The tenth command, for the diorama on a
-GPU box:
+drives real CDP touch events on a 390×844 phone page and asserts that drags/pinches do not fire;
+`experiments/tools/diorama-siege.mjs` shells the town with real clicks and a real phone tap, checks
+queued shots, Repair and tough-landmark HP, and writes timed siege screenshots. The diorama commands
+on a GPU box:
 
 ```
 node experiments/tools/check.mjs experiments/6-medieval-diorama --label hero --gpu \
-  --width 1280 --height 800 --wait 6 --seed 731942 \
+  --width 1280 --height 800 --wait 6 --query "seed=731942&spin=0" \
   --eval "window.experiment.api.prepare('overview', false)"
 node experiments/tools/diorama-touch.mjs experiments/6-medieval-diorama
+node experiments/tools/diorama-siege.mjs experiments/6-medieval-diorama
 ```
 
 | # | experiment | works? (headless, software renderer) | fps (sw) idle / after input | one line | controls |
@@ -56,7 +59,7 @@ node experiments/tools/diorama-touch.mjs experiments/6-medieval-diorama
 | 3 | [Cloth & tearing](3-cloth-tearing/index.html) | 0 errors; 2145 particles, 12402 constraints, **974 snapped** — real mouse drags on the sheet, a shift-drag slice and a scripted sustained pull — quads 1831 of 2052 | 30.4 / 30.4 | Verlet mass–spring weave with gusting wind aerodynamics; constraints keep a strain memory, so **grabbing a patch and pulling rags the sheet**, and cut edges stop being drawn | drag = grab & pull · shift-drag/`C` cut · `Space` gust · `R` re-weave |
 | 4 | [GPU flocking](4-gpu-flocking/index.html) | 0 errors; 4096 boids, hawk on chase, mean speed 9.25, trails on; 16 384 boids measured at 8.8 fps | 18.0 / 17.6 | Boids live in position/velocity float textures; a pseudo-random tap set is the neighbourhood, one instanced draw reads the textures in the vertex shader | pointer = hawk · click = scatter · `H` hawk mode · `T` trails |
 | 5 | [Volumetric fire](5-volumetric-fire/index.html) | 0 errors; click-stoke lifts effective intensity 1→1.93, light 250, gust 0.64, 60 march steps at 42% resolution | 6.4 / 6.8 | A raymarched fBm teardrop flame and a smoke plume lit by the fire itself, in a custom reduced-resolution composer pass, with embers, wind shear and a flickering point light | click = stoke · `Space` gust · `D` douse |
-| 6 | [Medieval city diorama](6-medieval-diorama/index.html) | 0 errors; seed 731942 → **68 houses, 19 fields, 98 trees, 1 stone bridge, 1 timber footbridge, 2 water gates, 11 towers, 6 banners, 23 torches, 13 smoke emitters, 8 night lights**; 191 394 tris / 105 calls; 120-seed sweep: 58–75 houses, 9–25 fields, 0 exceptions; touch orbit + pinch pass | 2.4 / 2.8 (SwiftShader) · **144.8 / 144.8** (RTX 5060 Ti, 1280×800) · phone 390×844 @1.5×: 141.6 / 142.4 (GPU), 2.4 / 1.6 (SW) | A seeded walled town on a cut-away earth chunk: grown crooked streets, 60–75 merged timber-framed houses, keep on its rise, twin-spired minster, open market with eight striped stalls and a well, windmill, river with waterfall, fields, sheep, trees, smoke, walkers, carts, birds, banners, day/night with lit windows and torches, tilt-shift | drag = orbit · wheel/pinch = zoom · `N` night · `C` new city · `V` view · `G` settings · `1-6` views |
+| 6 | [Medieval city diorama](6-medieval-diorama/index.html) | 0 errors; seed 731942 → **68 houses, 16 fields, 90 trees, 1 stone bridge, 1 timber footbridge, 2 water gates, 11 towers, 6 banners, 23 torches, 13 smoke emitters, 8 night lights, 122 destructible entities** (68 houses, 25 wall stretches, 7 towers, 4 gatehouses, 2 water gates, minster, 3 keep parts, windmill, 8 stalls, well, bunting, banner pole); 180 686 tris / 109 calls; catapult check: click fires & razes 9, drag does not fire, double-click queues 2 shots → 16 ruined, Repair restores 122/122, minster 3 HP survives one direct hit (1 HP) and falls to the second, phone tap fires; touch orbit + pinch pass with 0 shots; 120-seed sweep: 58–75 houses, 0 exceptions | 2.0 / 2.0 (SwiftShader) · **144.8 / 144.4** (RTX 5060 Ti, 1280×800) · phone 390×844 @1.5×: 144.4 / 144.4 (GPU), 2.4 / 1.2 (SW) | A seeded walled town on a cut-away earth chunk: grown crooked streets, 60–75 merged timber-framed houses, keep on its rise, twin-spired minster, open market with eight striped stalls and a well, windmill, river with waterfall, fields, sheep, trees, smoke, walkers, carts, birds, banners, day/night with lit windows and torches, tilt-shift — **and a catapult outside the wall: click/tap the town to loose a firepot; buildings inside the blast are discarded from the merged meshes by entity id, burst into debris, rubble, dust, fire, smoke and scorch; Repair or `R` rebuilds it all** | click/tap town = fire catapult · drag = orbit · wheel/pinch = zoom · `R` repair · `N` night · `C` new city · `V` view · `G` settings · `1-6` views |
 
 Software FPS is the whole-page rate the harness measures, so it also carries the cost of the
 screenshot machinery. The in-page readout (bottom right) is what the page itself counts.
@@ -74,9 +77,9 @@ medium preset (experiment 6's shots are 1280×800 at the high preset, except the
 | 3 | cloth & tearing | **4** | **4** | a woven sheet that catches a low sun, flutters, rags and frays. the verlet flutter and a tear that runs along the weave read as cloth; at high stiffness it behaves as a board |
 | 4 | GPU flocking | **4** | **4** | 4096 darts with heading colour, fog and an afterimage trail. the flock turns as a body, splits around the spheres and reforms behind the hawk — but the neighbourhood is sampled, so the flocking is approximate |
 | 5 | volumetric fire | **5** | **3** | the flame lights itself, the plume takes the glow, bloom at dusk carries it — the best-looking page here. it flickers, rises, shears and curls in the wind, yet the flame body is a shaped teardrop: it looks alive rather than being alive |
-| 6 | medieval city diorama | **5** | **4** | a crafted tabletop miniature: warm key light and shadow, tilt-shift blur, ochre/sand/rock cutaway, plaster and timber against terracotta and slate, and a readable town from every view. the life is ambient, not interactive — chimney smoke, carts, walkers, birds, waving heraldry, turning sails and a river that flows; at night the windows, minster glass and torches take over and the cutaway still reads by moonlight. close up, the trees, waterfall and primitive-built houses show the toy in it |
+| 6 | medieval city diorama | **5** | **5** | a crafted tabletop miniature: warm key light and shadow, tilt-shift blur, ochre/sand/rock cutaway, plaster and timber against terracotta and slate, readable from every view — and now interactive: a real catapult winds, looses a glowing firepot on an arc, and blows holes in streets, market, walls, windmill, keep and minster with coloured debris, rubble, scorch, dust, sparks, fire and smoke, followed by a Repair that restores everything. night ruins with burning embers under lit windows are the best frame on the shelf. close up, trees, waterfall, fire sprites and box rubble still show the toy |
 
-## 6 · Medieval city diorama — the look pass, the numbers, the verdict
+## 6 · Medieval city diorama — the look pass, the catapult, the numbers, the verdict
 
 Full log, file map and commands: [6-medieval-diorama/README.md](6-medieval-diorama/README.md). The
 short version, in the order the screenshots forced it:
@@ -91,30 +94,46 @@ short version, in the order the screenshots forced it:
 | "river bridge" view was blocked by the water-gate tower and roofs at every angle inside the narrow river corridor | replaced it with **Riverside**: open water just below the timber footbridge, looking back at the fall lip, sheep, ploughed field and water-gate arch |
 | night market had a blown-out orange/white hotspot | market lights 8.2→2.7, fixtures raised, night bloom 0.76→0.56 and threshold 0.74; warm pools and lit windows keep detail |
 | phone: eyebrow collided with the back button, town small under empty sky; cobbles like pillows; long names broke badly | hid the eyebrow on ≤760 px, tightened and steepened the portrait camera, raised cobble UV density 0.8→1.12, added `.long` title sizing, sheep, more ploughed fields and a streakier river shader |
+| catapult follow-up: stats said "9 ruined" but the destroyed stalls/houses were still visible | entity discard sampled a 256×1 `RedFormat` data texture that returned 0; unconditional discard proved the shader hook and shadow-depth hook worked, so the state map switched to RGBA bytes (red = 255 when dead). Destroyed buildings then vanished from colour and shadow passes without splitting the merged meshes |
+| market strike left bunting pennants floating; Repair made the minster die in one hit | bunting/bench became their own entity; `maxHp` had not been stored so Repair reset every HP to 1 — added `maxHp`, now 3-HP minster survives a direct hit at 1 HP and falls to the second (covered by `diorama-siege.mjs`). Windmill debris now bounces off the cut edge back onto the chunk; the catapult was scaled 1.28× with a clear pad |
 
 | run | renderer | errors | idle / after input fps |
 |---|---|---|---|
-| desktop 1280×800, high | RTX 5060 Ti via ANGLE D3D11 (`--gpu`) | 0 | **144.8 / 144.8** (night 131–145; other seeds 134–144) |
-| phone 390×844, DPR 2, medium, pixelRatio 1.5 | RTX 5060 Ti (`--gpu --mobile`) | 0 | **141.6 / 142.4** (phone night 142.4) |
-| desktop 1000×600, high | SwiftShader (software floor, as 1–5) | 0 | 2.4 / 2.8 |
-| phone 390×844, medium | SwiftShader | 0 | 2.4 / 1.6 |
+| desktop 1280×800, high | RTX 5060 Ti via ANGLE D3D11 (`--gpu`) | 0 | **144.8 / 144.4** (every day/night view and seeds 1024 / 48213 / 999999: 144–145) |
+| phone 390×844, DPR 2, medium, pixelRatio 1.5 | RTX 5060 Ti (`--gpu --mobile`) | 0 | **144.4 / 144.4** (phone night 144.8 / 145.2) |
+| desktop 1000×600, high | SwiftShader (software floor, as 1–5) | 0 | 2.0 / 2.0 |
+| phone 390×844, medium | SwiftShader | 0 | 2.4 / 1.2 |
+
+Catapult check (`diorama-siege.mjs`, real mouse clicks + phone tap, all assertions pass, 0 errors):
+drag orbits without firing (0 shots); a click fires 1 shot and ruins 9 of 122 structures with 102
+debris chunks and 8 burning sites; two clicks 160 ms apart queue and fire 2 shots, 16 ruined;
+Repair (`R`) returns destroyed 0, shots 0, chunks 0, sites 0, 122/122 alive and disables Repair;
+a market close-up strike ruins 11; a phone tap fires 1 shot with 27 chunks; the 3-HP minster is
+alive at 1 HP after one direct hit and dead after two, then Repair revives it.
 
 Real mouse drag and wheel stop auto-rotate and change the camera (43.2→33.4 on wheel); the Night
 button flips state and finishes at `nightMix` 1; New city went 731942 → 402682 (Frostfell →
 Amberford), updated `?seed=` and the title; the gear panel opens with all controls. Touch over CDP
-on a phone page: one finger `autoRotate true→false`, azimuth 16.54°→−4.20°; two-finger pinch
-distance 63.47→22.14; zero errors. 120-seed plan sweep: 0 exceptions, 58–75 houses, 9–25 fields,
-79–124 trees, always 1 stone bridge, 2 water gates and 1 outer footbridge.
+on a phone page: one finger `autoRotate true→false`, azimuth 16.81°→−2.88°; two-finger pinch
+distance 63.47→22.14; **shots stayed 0 during both gestures**; zero errors. 120-seed plan sweep:
+0 exceptions, 58–75 houses, 6–25 fields, ≥79 trees, always 1 stone bridge, 2 water gates and 1
+outer footbridge, every catapult site inside the chunk, clear of the river and ≥4 units from the
+windmill.
 
-**Verdict on Strata FP4 — look 5/5, life 4/5, engineering 5/5: a strong finish, won in the look
-pass.** The first working frame would have scored poorly. Opening the screenshots and tracing what
-was actually wrong (canvas alpha, polar winding, plan exclusion geometry, camera lines of sight)
-turned it into a warm, layered miniature that holds up wide, close, at night and on a phone, with
-distinct seeded towns, 145 fps on the GPU, real touch controls and a clean check. Honest limits:
-the macro plan is one family mirrored by the river bank rather than wholly new topologies; houses
-are rich boxes-and-prisms assemblies; trees, the waterfall and the far LOD of fields are stylised;
-the phone portrait framing leaves generous sky; and the life is ambient rather than a mechanic
-you can poke.
+**Verdict on Strata FP4 — look 5/5, life & destructibility 5/5, engineering 5/5: a strong finish,
+earned by looking.** The first working frame would have scored poorly; opening screenshots and
+tracing causes (canvas alpha, polar winding, plan exclusion geometry, camera lines of sight) turned
+it into a warm, layered miniature. The later destruction request repeated the lesson: the first
+entity-hide build looked right in the stats and wrong on screen — a debug unconditional discard
+isolated the texture-format bug, and an RGBA state map made whole buildings vanish cleanly in
+colour and shadow passes without giving up merged geometry or the 145 fps budget. The final page
+gives a crafted miniature that becomes a playable siege: visible catapult, flight, impact, lasting
+ruins with rubble and fire, true Repair, night ruins, phone tap firing, and zero console errors.
+Honest limits: the macro plan is one mirrored family rather than wholly new topologies; houses are
+boxes-and-prisms assemblies; trees, waterfall, fire sprites and box rubble are stylised; tough
+landmarks vanish as one entity on their last hit rather than collapsing storey by storey; walkers
+and sheep ignore the siege; and real-phone GPU numbers were not measured (the GPU figures are a
+desktop RTX 5060 Ti, with SwiftShader as the reproducible software floor).
 
 ## The shared kit — `shared/`
 
@@ -127,7 +146,9 @@ you can poke.
 Every page exposes `window.experiment.state()` (the numbers on screen) and an `api` the harness
 drives: `dropStone`, `fireAt`, `shatterAt`, `grabScreen`/`cutScreen`/`dragTo`, `setHawkMode`/
 `scatter`/`setCount`, `stoke`/`gust`/`douse`; experiment 6 adds `setSeed`, `newCity`, `setNight`,
-`toggleNight`, `setAutoRotate`, `setView`, `prepare(view, night, seed)`, `setTilt` and `planInfo`.
+`toggleNight`, `setAutoRotate`, `setView`, `prepare(view, night, seed)`, `setTilt`, `planInfo`,
+`fireAt(x, z)`, `fireAtScreen(fx, fy)`, `repair()`, `siegeState()`, `siegeEntities()` and
+`worldPointAt(fx, fy)`.
 That hook is what turns "the page loaded" into "the mechanic moved". Experiment 6 also uses
 `shared/lab.js`, `shared/lab.css` and the 2D noise chunk in `shared/noise.js` (water, waterfall,
 strata, smoke); its tilt-shift pass lives in its own folder because only it needs a lens.
@@ -225,6 +246,13 @@ run (that part is the point of the preset).
    looking down over the eaves (and removing plaza-intruding houses), the river view by replacing
    it with open water below the timber footbridge. One 3D earcut bug (a hole sharing the outer
    contour) and one false "NaN" hunt came straight from the console errors.
+17. **You can make merged static geometry destructible without splitting it** (exp 6 follow-up).
+   Every merged vertex carries an `aEntity` id; a 256×1 state texture holds 0/255 per building; an
+   `onBeforeCompile` fragment discard plus a custom `MeshDepthMaterial` remove a building from
+   colour and shadow passes while roads, trees, terrain and props stay merged. Two traps: a
+   `RedFormat`/`Uint8` data texture sampled back as zero in this browser (RGBA bytes worked), and
+   Repair needs `maxHp` stored separately or every tough building silently resets to 1 HP. Both
+   were caught on screen or by the dedicated siege test, not by the numbers.
 
 ## Layout
 
@@ -239,11 +267,12 @@ experiments/
   4-gpu-flocking/     index.html main.js flock.js boids.js shots/
   5-volumetric-fire/  index.html main.js volume.js shots/
   6-medieval-diorama/ index.html style.css main.js rng.js layout.js geo.js textures.js
-                      buildings.js landmarks.js build.js life.js tiltshift.js README.md shots/
+                      buildings.js landmarks.js build.js life.js siege.js tiltshift.js README.md shots/
   tools/              check.mjs (one page; --width/--height/--seed/--query/--mobile/--gpu),
-                      sweep.sh (1–5), summarize.mjs, syntax.mjs, links.mjs (every local href/src
+                      sweep.sh (1–6), summarize.mjs, syntax.mjs, links.mjs (every local href/src
                       resolves), clothtest.mjs (grab-and-tear), qualitytest.mjs (the shared panel),
-                      diorama-touch.mjs (CDP touch orbit + pinch on a phone page)
+                      diorama-touch.mjs (CDP touch orbit + pinch, no accidental shot),
+                      diorama-siege.mjs (real clicks/tap on the catapult, Repair, HP, timed shots)
 ```
 
 `tools/` is not published (the Pages workflow ships `experiments/` minus `tools/`).

@@ -306,7 +306,9 @@ export function createLife({ plan, world, scene, pixelHeight = 600, pixelRatio =
 
     // smoke
     for (let i = 0; i < smokeParts.length; i++) {
-      const p = smokeParts[i]; p.age += dt;
+      const p = smokeParts[i];
+      if (p.e.dead) { smokeSys.alpha[i] = 0; smokeSys.size[i] = 0.0001; continue; }
+      p.age += dt;
       if (p.age > p.life) { p.age = p.age % p.life; p.ph += 1.3; p.ox = rng.range(-0.045, 0.045); p.oz = rng.range(-0.045, 0.045); p.life = rng.range(3.0, 4.8); }
       const f = p.age / p.life, e = p.e, sc = e.scale ?? 1;
       const wx = w.wind.x, wz = w.wind.z;

@@ -4,8 +4,10 @@ This is a mini-projects testing repo for [Strata](https://github.com/Niko1221/St
 experiments that run Qwen3.8-Flash-Next on a home GPU box through Strata, to find out what it is good for.
 
 Each mini project lives in its own folder with a short README: what it tries, how to run it, and what came out.
-Experiment 6 on the graphics shelf, the medieval city diorama, is a Strata FP4 visual challenge: its
-README keeps a screenshot-by-screenshot look pass, measured numbers and a verdict.
+Experiment 6 on the graphics shelf, the medieval city diorama, is a Strata FP4 visual challenge, now
+with a click-to-fire siege catapult that makes the seeded town destructible (debris, rubble, fire,
+smoke, Repair): its README keeps a screenshot-by-screenshot look pass, the siege checks, measured
+numbers and a verdict.
 
 ## What's in here
 
@@ -15,7 +17,7 @@ all published to GitHub Pages, the layout on Pages mirroring this repo:
 | shelf | what | live |
 |---|---|---|
 | [`games/`](games/) | five three.js arcade games on one shared kit (CRT bezel, particles, bloom, WebAudio) | [/games/](https://artemnoor.github.io/strata-test/games/) |
-| [`experiments/`](experiments/) | six three.js graphics/motion experiments: GPU water, Rapier voxel demolition, tearing cloth, GPU flocking, volumetric fire, and a procedural medieval city diorama (Strata FP4 visual challenge) | [/experiments/](https://artemnoor.github.io/strata-test/experiments/) |
+| [`experiments/`](experiments/) | six three.js graphics/motion experiments: GPU water, Rapier voxel demolition, tearing cloth, GPU flocking, volumetric fire, and a procedural medieval city diorama with a destructible town and siege catapult (Strata FP4 visual challenge) | [/experiments/](https://artemnoor.github.io/strata-test/experiments/) |
 | [`design/`](design/) | eleven design briefs — landing page, dashboard, nine-screen mobile app, TUI, design system, identity, estuary dataviz, grant form, motion system, a flood portal redesign, and one page in nine visual styles — each screenshotted, audited and self-critiqued | [/design/](https://artemnoor.github.io/strata-test/design/) |
 | [`eyecandy/`](eyecandy/) | five pieces of eye candy — aurora over a mirrored lake, thin-film soap bubbles, 200k-point GPU nebula, bioluminescent jellyfish, a feedback kaleidoscope — each with a panel, a preset and a headless check | [/eyecandy/](https://artemnoor.github.io/strata-test/eyecandy/) |
 | [`tui/`](tui/) | six terminal apps on the Strata FP4 character grid — system monitor, mail reader, file manager + git, generative music player, ops board, modal editor — each with a keyboard map, a phone tap map and a headless check | [/tui/](https://artemnoor.github.io/strata-test/tui/) |

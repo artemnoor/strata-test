@@ -10,7 +10,7 @@ import {
 const TAU = Math.PI * 2;
 
 // ---- cathedral -------------------------------------------------------------------------------
-export function buildCathedral(plan, kit) {
+export function buildCathedral(plan, kit, ctx) {
   const rng = new Rng(`${plan.seed}:cathedral`);
   const base = plan.heightAt(plan.cc.x, plan.cc.z);
   const f = makeFrame(plan.cc.x, base, plan.cc.z, plan.cathYaw);
@@ -22,6 +22,11 @@ export function buildCathedral(plan, kit) {
   const slateDark = new THREE.Color("#3d4955");
   const oak = new THREE.Color("#4d3525");
   const gold = new THREE.Color("#c9a049");
+  const eid = ctx.addEntity("minster", {
+    x: plan.cc.x, z: plan.cc.z, y: base, r: 1.55, h: 4.5, hp: 3, label: "the minster",
+    colors: [stone, stoneLight, stoneDark, slate, slateDark, oak, gold, "#28384a"],
+  });
+  const prevEntity = kit.entity; kit.entity = eid;
 
   const W = 1.16, H = 1.42, L = 2.5, zc = -0.30, zBack = -1.55, zFront = 0.95;
   // plinth and nave
@@ -154,11 +159,8 @@ export function buildCathedral(plan, kit) {
   // cobbled forecourt apron
   addDisc(kit, "cobble", 0.95, 0.72, 0, 0.035, zFace + 0.95, new THREE.Color("#c1b39d"), { frame: f, density: DENSITY.cobble, seg: 26 });
 
-  return {
-    frame: f,
-    flags: [],
-    smoke: [],
-  };
+  kit.entity = prevEntity;
+  return { frame: f, entity: eid };
 }
 
 /** Tall stained-glass window: dark blue-grey by day, glowing tincture by night. */
@@ -190,6 +192,12 @@ export function buildKeep(plan, kit, out) {
   const slate = new THREE.Color("#56616d");
   const terracotta = new THREE.Color("#a54d36");
   const gold = new THREE.Color("#caa24a");
+  const prevEntity = kit.entity;
+  const eBailey = out.addEntity("castle", {
+    x: plan.kc.x, z: plan.kc.z, y: base, r: 1.55, h: 2.05, hp: 3, label: "the keep",
+    colors: [stone, stoneLight, stoneDark, terracotta, slate, gold, plaster],
+  });
+  kit.entity = eBailey;
 
   // cobbled bailey yard
   addDisc(kit, "cobble", 1.34, 1.34, 0, 0.035, 0.0, new THREE.Color("#b3a58e"), { frame: f, density: DENSITY.cobble, seg: 26 });
@@ -244,10 +252,16 @@ export function buildKeep(plan, kit, out) {
 
   // gatehouse flag pole (front-left square tower)
   addCyl(kit, "painted", 0.014, 0.02, 0.72, 5, -0.38, 1.38 + 0.36, gz - 0.02, gold, { frame: f });
-  out.flags.push({ pos: framePoint(f, -0.38, 2.1, gz - 0.02), w: 0.46, h: 0.27, heraldry: 1, phase: rng.range(0, 6) });
+  out.flags.push({ pos: framePoint(f, -0.38, 2.1, gz - 0.02), w: 0.46, h: 0.27, heraldry: 1, phase: rng.range(0, 6), entity: eBailey });
 
   // --- the donjon ---
   const dx = -0.3, dz = -0.36;
+  const donjonW = framePoint(f, dx, 0, dz);
+  const eDonjon = out.addEntity("donjon", {
+    x: donjonW.x, z: donjonW.z, y: base, r: 0.72, h: 4.25, hp: 3, label: "the donjon",
+    colors: [stone, stoneLight, stoneDark, terracotta, gold, "#8c7b62"],
+  });
+  kit.entity = eDonjon;
   addBox(kit, "stone", 1.2, 0.52, 1.2, dx, 0.08, dz, 0, stoneDark, { frame: f });
   addBox(kit, "stone", 1.0, 2.26, 1.0, dx, 1.16, dz, 0, shade(stone, 1.02), { frame: f });
   // stone quoins at the corners
@@ -294,10 +308,16 @@ export function buildKeep(plan, kit, out) {
   // flag pole and city banner on top of the donjon
   addCyl(kit, "painted", 0.022, 0.032, 1.18, 6, dx, 2.56 + 0.59, dz, 0x8c7b62, { frame: f });
   addBlob(kit, "painted", 0.055, 0, dx, 3.77, dz, 1, 1, 1, gold, { frame: f });
-  out.flags.push({ pos: framePoint(f, dx, 3.7, dz), w: 0.8, h: 0.46, heraldry: 0, phase: rng.range(0, 6), main: true });
+  out.flags.push({ pos: framePoint(f, dx, 3.7, dz), w: 0.8, h: 0.46, heraldry: 0, phase: rng.range(0, 6), main: true, entity: eDonjon });
 
   // --- great hall on the right of the yard ---
   const hx = 0.57, hz = -0.04, hw = 0.86, hd = 0.94;
+  const hallW = framePoint(f, hx, 0, hz);
+  const eHall = out.addEntity("hall", {
+    x: hallW.x, z: hallW.z, y: base, r: 0.64, h: 1.75, hp: 2, label: "the great hall",
+    colors: [stone, stoneDark, stoneLight, terracotta, plaster, timber],
+  });
+  kit.entity = eHall;
   addBox(kit, "stone", hw + 0.08, 0.55, hd + 0.08, hx, 0.08, hz, 0, stoneDark, { frame: f });
   addBox(kit, "stone", hw, 1.02, hd, hx, 0.5, hz, 0, shade(stone, 0.99), { frame: f });
   addGableRoof(kit, f, hw, hd, 1.01, 0.56, "x", 0.065, terracotta, shade(terracotta, 0.76));
@@ -318,9 +338,10 @@ export function buildKeep(plan, kit, out) {
   addBox(kit, "stone", 0.17, 0.58, 0.17, chX, chTop - 0.29, hz, 0, stoneLight, { frame: f });
   addBox(kit, "stone", 0.22, 0.055, 0.22, chX, chTop + 0.025, hz, 0, stoneDark, { frame: f });
   addCyl(kit, "painted", 0.048, 0.058, 0.13, 6, chX, chTop + 0.1, hz, 0x7b5c49, { frame: f, density: 1 });
-  out.smoke.push({ pos: framePoint(f, chX, chTop + 0.2, hz), scale: 1.0 });
+  out.smoke.push({ pos: framePoint(f, chX, chTop + 0.2, hz), scale: 1.0, entity: eHall });
 
   // courtyard clutter: well, barrels, a hay cart side
+  kit.entity = eBailey;
   addCyl(kit, "stone", 0.15, 0.16, 0.2, 10, 0.02, 0.13, 0.86, stoneLight, { frame: f });
   addCyl(kit, "painted", 0.115, 0.115, 0.02, 10, 0.02, 0.235, 0.86, new THREE.Color("#23414a"), { frame: f });
   for (const [bx, bz] of [[0.1, 0.52], [0.24, 0.6], [0.9, 0.4], [-0.05, -0.72]]) {
@@ -333,7 +354,8 @@ export function buildKeep(plan, kit, out) {
     addBlob(kit, "foliage", 0.22, 1, Math.sin(a) * rr, 0.16, Math.cos(a) * rr, rng.range(0.9, 1.3), rng.range(0.7, 1), rng.range(0.85, 1.2), c, { frame: f });
   }
 
-  return { frame: f };
+  kit.entity = prevEntity;
+  return { frame: f, entities: { bailey: eBailey, donjon: eDonjon, hall: eHall } };
 }
 
 function addRoundTowerLocal(kit, frame, x, z, baseY, r, h, color, opts = {}) {

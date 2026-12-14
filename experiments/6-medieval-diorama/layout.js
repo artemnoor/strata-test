@@ -474,6 +474,13 @@ export function generateLayout(seed) {
   };
   windmill.y = heightAt(windmill.x, windmill.z);
 
+  // ---- the besieger's catapult: outside the wall on the bank opposite the river, clear of the mill
+  const catAng = (side > 0 ? Math.PI - 1.05 : 1.05) + millRng.range(-0.07, 0.07);
+  const catR = footR(catAng) - 2.62;
+  const catapult = { x: Math.cos(catAng) * catR, z: Math.sin(catAng) * catR };
+  catapult.y = heightAt(catapult.x, catapult.z);
+  catapult.homeYaw = Math.atan2(wallC.x - catapult.x, wallC.z - catapult.z);
+
   // ---- houses --------------------------------------------------------------------------------
   const rngHouses = new Rng(`${seed}:houses`);
   const rngInfill = new Rng(`${seed}:infill`);
@@ -643,6 +650,7 @@ export function generateLayout(seed) {
       const rd = roadGrid.query(q.x, q.z, 1);
       if (rd && rd.dist < rd.data.width / 2 + 0.46) return false;
       if (dist2(q, windmill) < 1.0) return false;
+      if (dist2(q, catapult) < 1.65) return false;
       if (outerBridgeBad(q.x, q.z, 0.45)) return false;
     }
     // gatehouses project a little beyond the wall line
@@ -801,6 +809,7 @@ export function generateLayout(seed) {
     const rn = river.nearest(x, z); if (rn.dist < rn.half + 0.72) return false;
     const rd = roadGrid.query(x, z, 1); if (rd && rd.dist < rd.data.width / 2 + padRoad) return false;
     if (dist2({ x, z }, windmill) < 1.05) return false;
+    if (dist2({ x, z }, catapult) < 1.85) return false;
     if (outerBridgeBad(x, z, 0.55)) return false;
     if (!skipField && pointInField(x, z, 0.3)) return false;
     return true;
@@ -901,7 +910,7 @@ export function generateLayout(seed) {
   return {
     seed, name, side, keepH, hillH: keepH,
     kc, cc, mc, keepYaw, cathYaw, keepOut, gates, wallC, wallR, wallPoint, wallOuterR, wp1, wp2,
-    river, riverGate, bridges, outerBridge, windmill, forestZones,
+    river, riverGate, bridges, outerBridge, windmill, catapult, forestZones,
     debug: dbg, roads, outerRoads, ringRoad, gateSorted, bridgesAll: bridges, waterGates, towers,
     houses, fields, haystacks, orchardTrees, trees, gardenSpots,
     torches, heightAt, baseHeight, smoothstep, footR, insideFoot,

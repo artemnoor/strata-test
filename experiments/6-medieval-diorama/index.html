@@ -26,6 +26,7 @@
   <h1 id="town-name">Hollowmere</h1>
   <p class="sub"><span id="town-tag">A walled market town, cut clean from the earth.</span></p>
   <p class="seedline">seed <b id="seed-val">—</b><span class="dot">·</span><span id="seed-facts">—</span></p>
+  <p class="siege-line" id="siege-line"><span class="siege-ico" aria-hidden="true">⚔</span><span id="siege-text">Catapult ready — click the town to fire</span></p>
 </header>
 
 <nav class="dock" aria-label="Diorama controls">
@@ -38,9 +39,12 @@
   <button id="btn-view" class="pill" type="button" title="Cycle the view (V)">
     <span class="ico" aria-hidden="true">◈</span><span class="lbl" id="view-lbl">Overview</span><kbd>V</kbd>
   </button>
+  <button id="btn-repair" class="pill" type="button" title="Rebuild the same town (R)" disabled>
+    <span class="ico" aria-hidden="true">⚒</span><span class="lbl">Repair</span><kbd>R</kbd>
+  </button>
 </nav>
 
-<p class="hintline" id="hintline">drag to orbit <span>·</span> scroll or pinch to zoom <span>·</span> right-drag to pan</p>
+<p class="hintline" id="hintline">click / tap the town to loose the catapult <span>·</span> drag to orbit <span>·</span> scroll or pinch to zoom</p>
 
 <div class="top-actions">
   <a class="back" href="../index.html">← experiments</a>
@@ -53,7 +57,7 @@
   <div class="curtain-in">
     <span class="curtain-kicker">Experiment 06</span>
     <strong id="curtain-title">Raising the town</strong>
-    <span class="curtain-sub">laying streets, hanging roofs, lighting fires</span>
+    <span class="curtain-sub">laying streets, hanging roofs, wheeling up the catapult</span>
   </div>
 </div>
 

@@ -8,6 +8,8 @@ import { Rng, randomSeed, townName } from "./rng.js";
 import { generateLayout } from "./layout.js";
 import { buildWorld } from "./build.js";
 import { createLife } from "./life.js";
+import { createEntityState } from "./geo.js";
+import { createSiege } from "./siege.js";
 
 const params = new URLSearchParams(location.search);
 const coarse = matchMedia("(pointer: coarse)").matches;
@@ -79,9 +81,9 @@ const DN = {
 };
 
 // ---- city state --------------------------------------------------------------------------
-let plan = null, world = null, life = null, cityToken = 0;
+let plan = null, world = null, life = null, siege = null, entityState = null, cityToken = 0;
 let nightMix = targetNight ? 1 : 0;
-let autoRotating = true;
+let autoRotating = params.get("spin") !== "0";
 let viewName = "overview";
 let camTween = null;
 let tiltUser = 1.0;
@@ -94,6 +96,7 @@ const nameEl = $("town-name"), tagEl = $("town-tag"), seedVal = $("seed-val"), f
 const curtain = $("curtain"), curtainTitle = $("curtain-title");
 const btnNight = $("btn-night"), nightIco = $("night-ico"), nightLbl = $("night-lbl");
 const viewLbl = $("view-lbl"), btnSettings = $("btn-settings"), hintline = $("hintline");
+const btnRepair = $("btn-repair"), siegeLine = $("siege-line"), siegeText = $("siege-text");
 
 // ---- tilt-shift + quality ----------------------------------------------------------------
 function updateTilt() {
@@ -240,6 +243,7 @@ function applyPose(pose) {
   camera.position.copy(pose.pos);
   orbit.target.copy(pose.target);
   orbit.update();
+  if (siege) siege.resize(innerHeight, renderer.getPixelRatio(), camera.fov);
 }
 function setView(name, { instant = true, byUser = false } = {}) {
   if (!VIEWS.includes(name)) name = "overview";
@@ -271,7 +275,7 @@ function setAutoRotate(v, resume = false) {
   if (guiState) guiState.autoRotate = autoRotating;
   if (guiCtrl) guiCtrl.updateDisplay?.();
 }
-orbit.autoRotate = true;
+orbit.autoRotate = autoRotating;
 orbit.autoRotateSpeed = 0.42;
 orbit.addEventListener("start", () => {
   camTween = null;
@@ -296,6 +300,23 @@ function refreshHeader() {
   tagEl.textContent = `A ${rng.pick(TAG_ADJ)} ${rng.pick(TAG_NOUN)} on the ${bank} bank, cut clean from the earth.`;
   factsEl.textContent = `${world.stats.houses} houses · ${world.stats.trees} trees · ${plan.towers.length + 4} towers`;
   document.title = `${plan.name} — medieval city diorama (seed ${plan.seed})`;
+}
+function updateSiegeUI(stats) {
+  if (!stats || !siegeText) return;
+  if (siegeLine) {
+    siegeLine.classList.toggle("ruined", stats.destroyed > 0);
+    siegeLine.classList.toggle("hot", stats.destroyed === 0 && stats.shots > 0);
+  }
+  if (stats.total > 0 && stats.destroyed >= stats.total) siegeText.textContent = "The town lies in ruins — press R or Repair to rebuild it";
+  else if (stats.shots === 0) siegeText.textContent = "Catapult ready — click the town to fire";
+  else siegeText.textContent = `${stats.shots} shot${stats.shots === 1 ? "" : "s"} · ${stats.destroyed} of ${stats.total} structures ruined`;
+  if (btnRepair) btnRepair.disabled = stats.destroyed === 0;
+}
+function repairCity() {
+  if (!siege) return false;
+  siege.repair();
+  updateSiegeUI(siege.getState());
+  return true;
 }
 function updateNightUI() {
   if (!btnNight) return;
@@ -327,6 +348,7 @@ $("btn-view")?.addEventListener("click", () => {
   const i = VIEWS.indexOf(viewName);
   setView(VIEWS[(i + 1) % VIEWS.length], { instant: false, byUser: true });
 });
+btnRepair?.addEventListener("click", () => repairCity());
 btnSettings?.addEventListener("click", () => {
   const open = !btnSettings.getAttribute("aria-expanded") || btnSettings.getAttribute("aria-expanded") === "false" ? true : false;
   if (open) { lab.gui.show(); btnSettings.setAttribute("aria-expanded", "true"); }
@@ -339,11 +361,13 @@ window.addEventListener("keydown", (e) => {
   else if (k === "c") { newCity(); e.preventDefault(); }
   else if (k === "v") { const i = VIEWS.indexOf(viewName); setView(VIEWS[(i + 1) % VIEWS.length], { instant: false, byUser: true }); e.preventDefault(); }
   else if (k === "g") { btnSettings?.click(); e.preventDefault(); }
+  else if (k === "r") { repairCity(); e.preventDefault(); }
   else if (k >= "1" && k <= "6") { setView(VIEWS[+k - 1], { instant: false, byUser: true }); e.preventDefault(); }
 });
 
 // ---- building / rebuilding ---------------------------------------------------------------
 function disposeCity() {
+  if (siege) { siege.dispose?.(); siege = null; }
   if (life) { life.dispose?.(); life = null; }
   if (world) {
     scene.remove(world.group);
@@ -357,6 +381,11 @@ function disposeCity() {
     for (const f of world.heraldry?.flags || []) f.texture?.dispose?.();
     world = null; plan = null;
   }
+  if (entityState) {
+    entityState.texture?.dispose?.();
+    entityState.depthMat?.dispose?.();
+    entityState = null;
+  }
 }
 
 async function createCity(seed, { resetView = true } = {}) {
@@ -369,11 +398,13 @@ async function createCity(seed, { resetView = true } = {}) {
   disposeCity();
   currentSeed = seed;
   plan = generateLayout(seed);
-  world = buildWorld(plan, textures);
+  entityState = createEntityState();
+  world = buildWorld(plan, textures, entityState);
   scene.add(world.group);
   if (curtainTitle) curtainTitle.textContent = plan.name;
   life = createLife({ plan, world, scene, pixelHeight: innerHeight, pixelRatio: renderer.getPixelRatio(), fov: camera.fov });
   life.setNightMix(nightMix);
+  siege = createSiege({ plan, world, camera, renderer, entityState, onStats: updateSiegeUI });
   refreshHeader();
   if (resetView) setView("overview", { instant: true });
   applyTime(nightMix);
@@ -395,6 +426,7 @@ async function newCity() {
 {
   const fTown = lab.gui.addFolder("Town");
   fTown.add({ newCity: () => newCity() }, "newCity").name("New city  (C)");
+  fTown.add({ repair: () => repairCity() }, "repair").name("Repair town  (R)");
   fTown.add({ night: () => setNight(!targetNight) }, "night").name("Day / night  (N)");
   guiState = { autoRotate: autoRotating, view: viewName };
   guiCtrl = fTown.add(guiState, "autoRotate").name("Auto-rotate").onChange((v) => { autoRotating = v; orbit.autoRotate = v && !camTween; });
@@ -406,6 +438,7 @@ async function newCity() {
 // ---- resize ------------------------------------------------------------------------------
 window.addEventListener("resize", () => {
   if (life) life.resize(innerHeight, renderer.getPixelRatio());
+  if (siege) siege.resize(innerHeight, renderer.getPixelRatio(), camera.fov);
   const sz = renderer.getDrawingBufferSize(new THREE.Vector2());
   tilt.setSize(sz.x, sz.y);
 });
@@ -419,6 +452,8 @@ function state() {
     towers: plan ? plan.towers.length + 4 : 0, flags: world?.flags.length, torches: plan?.torches.length,
     pointLights: life?.lights.length, emitters: world?.smoke.length,
     triangles: world?.stats.triangles, calls: renderer.info.render.calls,
+    destructible: world?.stats.entities ?? 0, destroyed: siege?.getState().destroyed ?? 0, shots: siege?.getState().shots ?? 0,
+    siege: siege?.getState() ?? null,
   };
 }
 const api = {
@@ -441,6 +476,12 @@ const api = {
   },
   views: VIEWS,
   setTilt: (v) => { tiltUser = +v; updateTilt(); return tiltUser; },
+  fireAt: (x, z) => (siege ? siege.fireAt(+x, +z) : false),
+  fireAtScreen: (fx, fy) => (siege ? siege.fireAtScreen(+fx, +fy) : false),
+  repair: () => { repairCity(); return state(); },
+  siegeState: () => (siege ? siege.getState() : null),
+  siegeEntities: () => (siege ? siege.entityInfo() : []),
+  worldPointAt: (fx, fy) => (siege ? siege.worldPointAt(+fx, +fy) : null),
   planInfo: () => plan ? {
     debug: plan.debug, roads: plan.roads.map((r) => ({ kind: r.kind, width: r.width, len: +r.path.len.toFixed(2), pts: r.pts.length, bridge: !!r.bridge, gate: r.gate || null, id: r.id })),
     houses: plan.houses.map((h) => ({ x: +h.x.toFixed(2), z: +h.z.toFixed(2), by: h.by, w: +h.w.toFixed(2) })),
@@ -453,7 +494,7 @@ lab.expose({ state, api });
 void state; void api;
 
 // ---- main loop ---------------------------------------------------------------------------
-const _focus = new THREE.Vector3();
+const _focus = new THREE.Vector3(), _shake = new THREE.Vector3();
 renderer.info.autoReset = false;
 renderer.setAnimationLoop(() => {
   renderer.info.reset();
@@ -480,12 +521,16 @@ renderer.setAnimationLoop(() => {
   orbit.autoRotate = autoRotating && !camTween;
   orbit.update(dt);
   if (life) life.update(dt, t);
+  if (siege) siege.update(dt, t);
   // keep the tilt-shift focus on the orbit target's screen height
   if (tilt.enabled) {
     _focus.copy(orbit.target).project(camera);
     tilt.uniforms.uFocus.value += (THREE.MathUtils.clamp(0.5 + _focus.y * 0.45, 0.28, 0.72) - tilt.uniforms.uFocus.value) * 0.08;
   }
+  // camera shake is applied only for the render, then removed so orbit controls stay clean
+  if (siege) { siege.getShakeOffset(_shake); camera.position.add(_shake); }
   lab.render();
+  if (siege) camera.position.sub(_shake);
   lab.tickFps(dt);
 });
 
