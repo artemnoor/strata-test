@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100c0a">
+<title>Hollowmere — a medieval city diorama grown from a seed</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27><rect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2317120e%27/><path d=%27M4 20h24v5H4z%27 fill=%27%236b4a32%27/><path d=%27M6 20V12l5-4 5 4v8z%27 fill=%27%23e4d3b4%27/><path d=%27M8 20v-5l3-2 3 2v5z%27 fill=%27%23a54d36%27/><path d=%27M19 20v-6h4v6z%27 fill=%27%23c9a049%27/><path d=%27M21 14V8m0 0l4 1.5-4 1.5%27 stroke=%27%23e7b86a%27 stroke-width=%271.4%27 fill=%27none%27/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.1.0/index.css">
+<link rel="stylesheet" href="../shared/lab.css">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "lil-gui":"https://cdn.jsdelivr.net/npm/lil-gui@0.19.2/dist/lil-gui.esm.js"
+}}
+</script>
+</head>
+<body>
+<canvas id="stage-canvas" aria-label="A walled medieval town on a floating chunk of earth" tabindex="0"></canvas>
+
+<header class="masthead">
+  <div class="eyebrow"><span>Experiment 06</span><i></i><span>a town grown from a seed</span></div>
+  <h1 id="town-name">Hollowmere</h1>
+  <p class="sub"><span id="town-tag">A walled market town, cut clean from the earth.</span></p>
+  <p class="seedline">seed <b id="seed-val">—</b><span class="dot">·</span><span id="seed-facts">—</span></p>
+</header>
+
+<nav class="dock" aria-label="Diorama controls">
+  <button id="btn-new" class="pill primary" type="button" title="Grow another town (C)">
+    <span class="ico" aria-hidden="true">⟳</span><span class="lbl">New city</span><kbd>C</kbd>
+  </button>
+  <button id="btn-night" class="pill" type="button" title="Day or night (N)" aria-pressed="false">
+    <span class="ico" id="night-ico" aria-hidden="true">☾</span><span class="lbl" id="night-lbl">Night</span><kbd>N</kbd>
+  </button>
+  <button id="btn-view" class="pill" type="button" title="Cycle the view (V)">
+    <span class="ico" aria-hidden="true">◈</span><span class="lbl" id="view-lbl">Overview</span><kbd>V</kbd>
+  </button>
+</nav>
+
+<p class="hintline" id="hintline">drag to orbit <span>·</span> scroll or pinch to zoom <span>·</span> right-drag to pan</p>
+
+<div class="top-actions">
+  <a class="back" href="../index.html">← experiments</a>
+  <button id="btn-settings" class="iconbtn" type="button" aria-label="Open settings" aria-expanded="false" title="Settings (G)">⚙</button>
+</div>
+
+<div id="fps" class="fps"></div>
+
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="curtain-in">
+    <span class="curtain-kicker">Experiment 06</span>
+    <strong id="curtain-title">Raising the town</strong>
+    <span class="curtain-sub">laying streets, hanging roofs, lighting fires</span>
+  </div>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>

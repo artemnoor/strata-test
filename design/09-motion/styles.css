@@ -1,0 +1,286 @@
+/* 09 · motion study.
+   The page is a studio: a dark wall, and every demo sits on a light surface at
+   one fixed size so a frame in a strip is the same object as the live demo, at
+   the same scale, with nothing painted. */
+:root {
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 360ms;
+  --dur-4: 560ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+  --wall: #14171a;
+  --wall-2: #1c2024;
+  --wall-3: #23282d;
+  --rule: #2e343a;
+  --rule-2: #3b434b;
+  --txt: #eef1f0;
+  --txt-2: #a9b3b8;
+  --txt-3: #828d94;
+  --acc: #57c98d;
+  --acc-ink: #06301d;
+  --gold: #e8b45c;
+  --coral: #f08b7c;
+  --sky: #8ab8f2;
+  /* the product surface: the demos live here, and these tokens are the Halyard
+     deck theme, so a study shows the real component colours */
+  --s-paper: #ffffff;
+  --s-paper-2: #f4f6f5;
+  --s-ink: #14181a;
+  --s-ink-2: #4a5458;
+  --s-ink-3: #6b767b;
+  --s-line: #d8dedc;
+  --s-accent: #0b6b52;
+  --s-accent-soft: #e2f0ea;
+  --s-ok: #0b6b46;
+  --s-warn: #8a5a06;
+  --s-danger: #a6342a;
+  /* the timing plate's four marks: the curve families are the categories, so on the light surface
+     each needs 3:1 against the paper (WCAG 1.4.11 for a meaningful graphic). The wall's bright
+     --sky/--acc/--coral/--gold are 1.8-2.2:1 on white, so the plate carries darker siblings:
+     this is the same four families, legible on the surface the bars live on. */
+  --tl-std: #2f6fb5; --tl-out: #17864f; --tl-in: #c05a45; --tl-spring: #a8761a;
+  --display: "Sora Variable", "Sora", system-ui, sans-serif;
+  --text: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; --dur-4: 0ms }
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--wall) }
+body {
+  margin: 0; background: var(--wall); color: var(--txt);
+  font: 400 16px/1.6 var(--text);
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, dt, table, tr, th, td { margin: 0; padding: 0 }
+ul, ol { list-style: none }
+.mono { font-family: var(--mono); font-size: .92em; letter-spacing: -.01em }
+button { font: inherit; color: inherit }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 2px }
+
+/* ── masthead ───────────────────────────────────────────────────────── */
+.mast {
+  max-width: 1120px; margin: 0 auto; padding: 54px 24px 34px;
+  border-bottom: 1px solid var(--rule);
+}
+.kick { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--acc) }
+.mast h1 {
+  font: 700 clamp(30px, 5.2vw, 54px)/1.06 var(--display); letter-spacing: -.03em;
+  margin: 18px 0 16px; max-width: 17ch;
+}
+.lede { font-size: 17px; color: var(--txt-2); max-width: 68ch }
+.lede i { color: var(--txt); font-style: italic }
+.mast-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 26px }
+.mast-meta p { font-size: 13px; color: var(--txt-3); line-height: 1.55; border-top: 1px solid var(--rule); padding-top: 10px }
+.mast-meta b { color: var(--txt-2); font-weight: 600 }
+
+/* ── sections ───────────────────────────────────────────────────────── */
+main { max-width: 1120px; margin: 0 auto; padding: 0 24px 40px }
+.sec { padding: 46px 0 8px; border-bottom: 1px solid var(--rule) }
+.sec-h { font: 700 26px/1.2 var(--display); letter-spacing: -.02em; display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px }
+.num { font: 400 12px/1 var(--mono); color: var(--acc); letter-spacing: .1em }
+.sec-lede { font-size: 15.5px; color: var(--txt-2); max-width: 74ch; margin-bottom: 26px }
+.mini { font: 600 11px/1 var(--mono); letter-spacing: .13em; text-transform: uppercase; color: var(--txt-3); margin-bottom: 12px }
+
+/* ── the system ─────────────────────────────────────────────────────── */
+.sys-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; margin-bottom: 30px }
+.tok { border: 1px solid var(--rule); background: var(--wall-2); padding: 18px }
+.tok-t { width: 100%; border-collapse: collapse; font-size: 13px }
+.tok-t th { text-align: left; font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--txt-3); padding: 0 8px 8px 0; border-bottom: 1px solid var(--rule) }
+.tok-t td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--rule); color: var(--txt-2); vertical-align: middle }
+.tok-t tr:last-child td { border-bottom: 0 }
+/* the reduced column is not decoration: the page's central claim is that reduce turns every
+   duration to 0 ms, and a reader should see the token, the value and the zero in one place */
+.tok-t td.z { font-family: var(--mono); color: var(--txt-3); white-space: nowrap }
+.tok-note { margin-top: 12px; font-size: 12px; color: var(--txt-2); border-left: 2px solid var(--acc); padding-left: 10px }
+.tok-t td:first-child { font-family: var(--mono); color: var(--txt); white-space: nowrap; padding-right: 16px }
+.tok-t .v { font-family: var(--mono); color: var(--acc); white-space: nowrap }
+.bar { display: block; height: 6px; background: var(--wall-3); border-radius: 99px; overflow: hidden; min-width: 70px }
+.bar i { display: block; height: 100%; background: var(--acc) }
+.curves svg { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: var(--wall) }
+.curves .grid line { stroke: var(--rule) }
+.curve-list { margin-top: 12px; display: grid; gap: 7px }
+.curve-list li { display: grid; grid-template-columns: 96px 1fr; gap: 10px; font-size: 12.5px; color: var(--txt-3); align-items: baseline }
+.curve-list .nm { font: 500 11px/1.4 var(--mono); color: var(--txt) }
+.curve-list .sw { display: inline-block; width: 9px; height: 9px; margin-right: 6px }
+
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule) }
+.rule { background: var(--wall-2); padding: 16px; position: relative }
+.rule .rn { font: 500 10px/1 var(--mono); letter-spacing: .12em; color: var(--txt-3); display: block; margin-bottom: 7px }
+/* the first rule is the one every other rule is subordinate to — composited properties only —
+   so it spans and is set larger; six equal cards made the page's own hierarchy a lie */
+.rule.lead { grid-column: span 2 }
+.rule.lead .rb { font-size: 15px; max-width: 62ch }
+.rule.lead .mini { font-size: 12px; color: var(--txt) }
+@media (max-width: 900px) { .rule.lead { grid-column: auto } }
+.rb { font-size: 13.5px; color: var(--txt-2); line-height: 1.6 }
+.rb .mono { color: var(--gold) }
+
+/* ── studies ────────────────────────────────────────────────────────── */
+.studies { display: grid; gap: 30px }
+.study { border: 1px solid var(--rule); background: var(--wall-2) }
+/* the timing plate: the study's own animation objects, drawn on a shared 0 → settle axis, so the
+   twelve cards can be compared by their timing at a glance. Colour is the easing family only —
+   sky standard, green decelerate, coral accelerate, gold spring — the same four tokens the curve
+   panel uses, so the wall is not repainted, it is annotated. */
+/* the page's own law: the wall is the studio, the light surface is the object. The first version of
+   the plate was a dark box on the dark wall — it read as a hole, and in a fixed-height frame it
+   displaced the light demo, which is exactly why the measured card frames went duller. */
+/* The plate sits in the card's short column, under the playbar. The right column is what sets the
+   card's height, so the plate costs the page nothing there; placed in the tall column it grew the
+   document by 2 000 px and pushed every film strip out of its fixed-height frame, and five shots
+   measured duller for it — which is how the placement was found. */
+.tl { margin: 10px 0 0; border: 1px solid var(--s-line); background: var(--s-paper); padding: 8px 10px 6px }
+.tl svg { display: block; width: 100%; height: auto }
+.tl-lab { display: flex; justify-content: space-between; gap: 8px; margin: 4px 0 0;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; color: var(--s-ink-2) }
+.tl-lab span:nth-child(2) { color: var(--s-ink-3) }
+.st-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding: 14px 18px; border-bottom: 1px solid var(--rule) }
+.st-head h3 { font: 700 19px/1.2 var(--display); letter-spacing: -.015em; flex: 1; min-width: 200px }
+.st-head .ix { font: 400 11px/1 var(--mono); color: var(--acc) }
+.st-head .intent { font-size: 13px; color: var(--txt-3); flex-basis: 100% }
+.st-body { display: grid; grid-template-columns: 268px 1fr; gap: 20px; padding: 18px }
+.st-side { display: grid; gap: 14px }
+.playbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
+.play {
+  font: 600 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  background: var(--acc); color: var(--acc-ink); border: 0; padding: 10px 12px; min-height: 36px; cursor: pointer;
+}
+.play:hover { background: #6fd9a0 }
+.play.ghost { background: transparent; color: var(--txt-2); box-shadow: inset 0 0 0 1px var(--rule-2) }
+.play.ghost:hover { color: var(--txt); box-shadow: inset 0 0 0 1px var(--txt-3) }
+.hint { font-size: 12px; color: var(--txt-3) }
+.frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.frame { border: 1px solid var(--rule); background: var(--wall) }
+.frame-h { display: flex; justify-content: space-between; gap: 8px; padding: 7px 9px; border-bottom: 1px solid var(--rule); font: 500 10px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--txt-3) }
+.frame-h .t { color: var(--acc) }
+.frame .stage { border: 0 }
+
+.stage {
+  position: relative; width: 100%; height: 190px; overflow: hidden;
+  background: var(--s-paper); color: var(--s-ink); font-family: var(--text); font-size: 13px;
+}
+.demo .stage { border: 1px solid var(--rule) }
+
+/* the study's own spec */
+.st-spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; padding: 0 18px 18px }
+.spec { border-top: 1px solid var(--rule); padding-top: 10px }
+.spec dt { font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--txt-3); margin-bottom: 6px }
+.spec dd { font-size: 13px; color: var(--txt-2); line-height: 1.55 }
+.spec dd .mono { color: var(--gold); font-size: 12px }
+.spec.rm dd { color: var(--txt-2) }
+.spec.rm dd b { color: var(--acc) }
+
+/* ── the demo surfaces: components, real markup ─────────────────────── */
+.stage .app { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; }
+.stage .bar-top { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-bottom: 1px solid var(--s-line); background: var(--s-paper) }
+.stage .bar-top .ttl { font: 600 12px/1 var(--text); color: var(--s-ink) }
+.stage .bar-top .sp { flex: 1 }
+.stage .icn { width: 16px; height: 16px; color: var(--s-ink-3) }
+.stage .body { padding: 10px 11px; overflow: hidden; position: relative }
+.stage .li { display: flex; align-items: center; gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--s-line); font-size: 12.5px; color: var(--s-ink) }
+.stage .li .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--s-accent-soft); color: var(--s-accent); display: grid; place-items: center; font: 600 9px/1 var(--mono); flex: none }
+.stage .li .sub { color: var(--s-ink-3); font-size: 11px }
+.stage .li .grow { flex: 1; min-width: 0 }
+.stage .li .val { font: 500 11px/1 var(--mono); color: var(--s-ink-2) }
+.stage .btn { font: 600 12px/1 var(--text); background: var(--s-accent); color: #fff; border: 0; padding: 9px 12px; min-height: 34px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px }
+.stage .btn.sec { background: var(--s-paper); color: var(--s-accent); box-shadow: inset 0 0 0 1.5px var(--s-accent) }
+.stage .btn .spin { width: 13px; height: 13px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50% }
+.stage .btn .tick { width: 14px; height: 14px }
+.stage .scrim { position: absolute; inset: 0; background: rgba(10, 14, 12, .5) }
+.stage .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--s-paper); border-top: 1px solid var(--s-line); border-radius: 10px 10px 0 0; padding: 10px 11px 12px; box-shadow: 0 -8px 24px rgba(10, 14, 12, .18) }
+.stage .sheet .grab { width: 30px; height: 4px; border-radius: 99px; background: var(--s-line); margin: 0 auto 9px }
+.stage .sheet h4 { font: 600 13px/1.3 var(--text); margin-bottom: 8px }
+.stage .sheet .li:last-child { border-bottom: 0 }
+.stage .modal { position: absolute; left: 50%; top: 50%; width: 176px; transform: translate(-50%, -50%); background: var(--s-paper); border: 1px solid var(--s-line); box-shadow: 0 12px 34px rgba(10, 14, 12, .22); padding: 12px }
+.stage .modal h4 { font: 600 13px/1.3 var(--text); margin-bottom: 6px }
+.stage .modal p { font-size: 11.5px; color: var(--s-ink-2); line-height: 1.5; margin-bottom: 10px }
+.stage .modal .row { display: flex; gap: 7px; justify-content: flex-end }
+.stage .toast { position: absolute; left: 9px; right: 9px; bottom: 9px; background: var(--s-ink); color: #fff; padding: 9px 10px 12px; font-size: 12px; display: flex; align-items: center; gap: 8px }
+.stage .toast .life { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--acc); width: 100% }
+.stage .toast .undo { margin-left: auto; font: 600 11px/1 var(--text); text-decoration: underline; color: var(--gold); background: none; border: 0; cursor: pointer }
+.stage .tabs { display: flex; position: relative; border-bottom: 1px solid var(--s-line) }
+.stage .tabs button { background: none; border: 0; padding: 9px 11px; font: 600 12px/1 var(--text); color: var(--s-ink-3); cursor: pointer }
+.stage .tabs button[aria-selected="true"] { color: var(--s-accent) }
+.stage .thumb { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--s-accent); width: 60px }
+.stage .panels { position: relative; height: 96px }
+.stage .panel { position: absolute; inset: 0; padding: 10px 0; font-size: 12px; color: var(--s-ink-2) }
+.stage .sk { display: grid; gap: 9px; padding-top: 4px }
+.stage .sk i { display: block; height: 11px; background: linear-gradient(90deg, #eef1f0 0%, #dfe4e2 40%, #eef1f0 80%); background-size: 220% 100%; border-radius: 3px }
+.stage .sk i:nth-child(2) { width: 88% }
+.stage .sk i:nth-child(3) { width: 64% }
+.stage .live { display: grid; gap: 7px; padding-top: 4px; font-size: 12.5px; color: var(--s-ink) }
+.stage .live .kv { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--s-line); padding-bottom: 6px }
+.stage .live .kv b { font: 500 12px/1 var(--mono) }
+.stage .heart { width: 40px; height: 40px; border: 1px solid var(--s-line); background: var(--s-paper); border-radius: 50%; display: grid; place-items: center; cursor: pointer; position: relative }
+.stage .heart svg { width: 20px; height: 20px; color: var(--s-ink-3); fill: none; stroke: currentColor; stroke-width: 1.8 }
+.stage .heart[aria-pressed="true"] svg { color: var(--s-danger); fill: var(--s-danger); stroke: var(--s-danger) }
+.stage .spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--s-danger); opacity: 0 }
+.stage .count { font: 600 13px/1 var(--mono); color: var(--s-ink-2) }
+.stage .acc { border-top: 1px solid var(--s-line) }
+.stage .acc-h { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: 0; padding: 10px 0; font: 600 12.5px/1 var(--text); color: var(--s-ink); cursor: pointer; text-align: left }
+.stage .acc-h .chev { margin-left: auto; width: 12px; height: 12px; color: var(--s-ink-3) }
+.stage .acc-b { display: grid; grid-template-rows: 0fr; overflow: hidden }
+.stage .acc-b > div { overflow: hidden }
+.stage .acc-b p { font-size: 12px; color: var(--s-ink-2); line-height: 1.55; padding-bottom: 10px }
+.stage .card { position: absolute; inset: 12px; border: 1px solid var(--s-line); padding: 11px; background: var(--s-paper); overflow: hidden }
+.stage .card .hl { position: absolute; inset: -40%; background: radial-gradient(140px 140px at var(--mx, 50%) var(--my, 50%), rgba(11, 107, 82, .18), transparent 70%) }
+.stage .card h4 { font: 600 12.5px/1.3 var(--text); margin-bottom: 5px; position: relative }
+.stage .card p { font-size: 11.5px; color: var(--s-ink-2); position: relative }
+.stage .mag { position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 0); font: 600 12px/1 var(--text); background: var(--s-accent); color: #fff; border: 0; padding: 9px 14px; cursor: pointer }
+.stage .prog { position: absolute; left: 0; top: 0; height: 3px; background: var(--s-accent); width: 0 }
+.stage .flow { position: absolute; inset: 0; padding: 26px 12px 12px; overflow: hidden }
+.stage .flow .blk { height: 26px; margin-bottom: 9px; background: var(--s-paper-2); border: 1px solid var(--s-line) }
+.stage .rv { opacity: 0; transform: translateY(9px) }
+.stage .check { width: 18px; height: 18px; border: 1.5px solid var(--s-ink-3); background: var(--s-paper); display: grid; place-items: center; cursor: pointer; padding: 0 }
+.stage .check svg { width: 13px; height: 13px; stroke: #fff; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round }
+.stage .rowpick { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-bottom: 1px solid var(--s-line); font-size: 12.5px }
+
+/* ── reduced-motion section ─────────────────────────────────────────── */
+.rm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px }
+.rm-card { border: 1px solid var(--rule); background: var(--wall-2); padding: 16px }
+.rm-card h3 { font: 600 15px/1.3 var(--display); margin-bottom: 8px }
+.rm-card p { font-size: 13.5px; color: var(--txt-2); line-height: 1.6 }
+.rm-card .was { font: 400 12px/1.5 var(--mono); color: var(--txt-3); display: block; margin-bottom: 8px }
+.rm-card .now { color: var(--acc) }
+.rm-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px }
+.rm-strip .frame .stage { height: 96px }
+
+/* ── audit ──────────────────────────────────────────────────────────── */
+.audit { border: 1px solid var(--rule) }
+.audit-row { display: grid; grid-template-columns: 210px 1fr auto; gap: 14px; padding: 11px 14px; border-bottom: 1px solid var(--rule); font-size: 13px; align-items: baseline }
+.audit-row:last-child { border-bottom: 0 }
+.audit-row .k { font: 500 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--txt-3) }
+.audit-row .v { color: var(--txt-2) }
+.audit-row .v .mono { color: var(--gold) }
+.audit-row .s { font: 600 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase }
+.audit-row .s.ok { color: var(--acc) }
+.audit-row .s.warn { color: var(--gold) }
+
+.foot { border-top: 1px solid var(--rule); margin-top: 20px }
+.foot p { max-width: 1120px; margin: 0 auto; padding: 20px 24px; font-size: 12.5px; color: var(--txt-3); line-height: 1.6 }
+
+@media (max-width: 900px) {
+  .sys-grid { grid-template-columns: 1fr }
+  .st-body { grid-template-columns: 1fr }
+  .frames { grid-template-columns: 1fr; }
+  .frame .stage { height: 150px }
+  .audit-row { grid-template-columns: 1fr; gap: 4px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important }
+}
+@media print {
+  body { background: #fff; color: #111 }
+  .mast, .sec, .study, .tok, .rule, .rm-card, .audit-row { border-color: #ccc }
+  .playbar, .play { display: none !important }
+}
+
+/* the reduced strip is narrower than a study strip: scale its mini-stage */
+.rm-strip .frame .stage { zoom: .74; min-height: 148px }
+.rm-strip .frame .frame-h { font-size: 9.5px; padding: 5px 6px }

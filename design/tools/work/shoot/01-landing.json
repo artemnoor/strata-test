@@ -1,0 +1,304 @@
+[
+ {
+  "label": "01-landing/hero",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "01-landing/shots/hero.jpg",
+  "bytes": 411940,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/full",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "01-landing/shots/full.jpg",
+  "bytes": 660034,
+  "px": "1440x5782",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/features",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:document.getElementById('features').scrollIntoView({block:'start'}); window.scrollBy(0,-80)"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "01-landing/shots/features.jpg",
+  "bytes": 307813,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/fold",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:document.getElementById('how').scrollIntoView({block:'start'}); window.scrollBy(0,-80)"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "01-landing/shots/fold.jpg",
+  "bytes": 275958,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/pricing-annual",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "click:.billing .seg[data-cycle=annual]",
+   "eval:document.getElementById('pricing').scrollIntoView({block:'start'}); window.scrollBy(0,-90)"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "01-landing/shots/pricing-annual.jpg",
+  "bytes": 274696,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/faq-open",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "click:.faq li:nth-child(2) summary",
+   "eval:document.getElementById('faq').scrollIntoView({block:'start'}); window.scrollBy(0,-90)"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "01-landing/shots/faq-open.jpg",
+  "bytes": 212733,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/form-error",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:document.getElementById('get').scrollIntoView({block:'center'})",
+   "type:#email:mairi at kestrel",
+   "click:#signup button[type=submit]"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "01-landing/shots/form-error.jpg",
+  "bytes": 194743,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/phone",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "01-landing/shots/phone.jpg",
+  "bytes": 124226,
+  "px": "780x1688",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/phone-full",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "01-landing/shots/phone-full.jpg",
+  "bytes": 491250,
+  "px": "390x9367",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/phone-menu",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "click:.navtoggle"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "01-landing/shots/phone-menu.jpg",
+  "bytes": 76609,
+  "px": "780x1688",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/hero-prof",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "01-landing/shots/hero-prof.jpg",
+  "bytes": 24767,
+  "px": "932x310",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/pack-bar",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "01-landing/shots/pack-bar.jpg",
+  "bytes": 58714,
+  "px": "2224x316",
+  "actions_failed": []
+ },
+ {
+  "label": "01-landing/pack-rows",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Foldline — offline topographic maps that print like paper",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "01-landing/shots/pack-rows.jpg",
+  "bytes": 207045,
+  "px": "2224x912",
+  "actions_failed": []
+ }
+]

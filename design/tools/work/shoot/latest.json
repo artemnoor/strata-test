@@ -1,0 +1,212 @@
+[
+ {
+  "label": "./masthead",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Design gallery — eleven briefs, built and measured",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "./shots/masthead.jpg",
+  "bytes": 379231,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "./pulse",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:document.getElementById('pulse').scrollIntoView({block:'start'})"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Design gallery — eleven briefs, built and measured",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "./shots/pulse.jpg",
+  "bytes": 460325,
+  "px": "2880x2300",
+  "actions_failed": []
+ },
+ {
+  "label": "./range",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#range"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Design gallery — eleven briefs, built and measured",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "./shots/range.jpg",
+  "bytes": 445145,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "./table",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#table"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Design gallery — eleven briefs, built and measured",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "./shots/table.jpg",
+  "bytes": 320666,
+  "px": "2880x2100",
+  "actions_failed": []
+ },
+ {
+  "label": "./cards",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#cards"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Design gallery — eleven briefs, built and measured",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "./shots/cards.jpg",
+  "bytes": 719283,
+  "px": "2880x2800",
+  "actions_failed": []
+ },
+ {
+  "label": "./verdict",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#verdict"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Design gallery — eleven briefs, built and measured",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "./shots/verdict.jpg",
+  "bytes": 809718,
+  "px": "2880x2800",
+  "actions_failed": []
+ },
+ {
+  "label": "./limits",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#limits"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Design gallery — eleven briefs, built and measured",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "./shots/limits.jpg",
+  "bytes": 457759,
+  "px": "2880x2100",
+  "actions_failed": []
+ },
+ {
+  "label": "./full",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Design gallery — eleven briefs, built and measured",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "./shots/full.jpg",
+  "bytes": 2289414,
+  "px": "1440x12423",
+  "actions_failed": []
+ },
+ {
+  "label": "./phone",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Design gallery — eleven briefs, built and measured",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "./shots/phone.jpg",
+  "bytes": 2114291,
+  "px": "390x25177",
+  "actions_failed": []
+ }
+]

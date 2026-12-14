@@ -1,0 +1,327 @@
+[
+ {
+  "label": "04-tui/board",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "logtrail — a terminal log explorer, frame by frame",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/board.jpg",
+  "bytes": 810186,
+  "px": "1500x4513",
+  "actions_failed": []
+ },
+ {
+  "label": "04-tui/stream",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "logtrail — stream",
+   "stylesheetsMissing": [],
+   "landmarks": "main",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/stream.jpg",
+  "bytes": 604515,
+  "px": "3320x1880",
+  "actions_failed": []
+ },
+ {
+  "label": "04-tui/endpoints",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "logtrail — endpoints",
+   "stylesheetsMissing": [],
+   "landmarks": "main",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/endpoints.jpg",
+  "bytes": 291393,
+  "px": "3320x1660",
+  "actions_failed": []
+ },
+ {
+  "label": "04-tui/help",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "logtrail — help",
+   "stylesheetsMissing": [],
+   "landmarks": "main",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/help.jpg",
+  "bytes": 402447,
+  "px": "3320x1660",
+  "actions_failed": []
+ },
+ {
+  "label": "04-tui/filtered",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "logtrail — filtered",
+   "stylesheetsMissing": [],
+   "landmarks": "main",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/filtered.jpg",
+  "bytes": 348009,
+  "px": "3320x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "04-tui/empty",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "logtrail — empty",
+   "stylesheetsMissing": [],
+   "landmarks": "main",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/empty.jpg",
+  "bytes": 182386,
+  "px": "3320x1400",
+  "actions_failed": []
+ },
+ {
+  "label": "04-tui/frozen",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "logtrail — frozen",
+   "stylesheetsMissing": [],
+   "landmarks": "main",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/frozen.jpg",
+  "bytes": 517663,
+  "px": "3320x1660",
+  "actions_failed": []
+ },
+ {
+  "label": "04-tui/light",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "logtrail — light",
+   "stylesheetsMissing": [],
+   "landmarks": "main",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/light.jpg",
+  "bytes": 571004,
+  "px": "3320x1660",
+  "actions_failed": []
+ },
+ {
+  "label": "04-tui/narrow",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "logtrail — narrow",
+   "stylesheetsMissing": [],
+   "landmarks": "main",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/narrow.jpg",
+  "bytes": 205081,
+  "px": "1960x1320",
+  "actions_failed": []
+ },
+ {
+  "label": "04-tui/phone",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "press:Escape"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "logtrail — a terminal log explorer, frame by frame",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/phone.jpg",
+  "bytes": 496022,
+  "px": "390x8023",
+  "actions_failed": []
+ },
+ {
+  "label": "04-tui/phone-frames",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "press:Escape",
+   "reveal:.frames"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "logtrail — a terminal log explorer, frame by frame",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/phone-frames.jpg",
+  "bytes": 224355,
+  "px": "780x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "04-tui/palette-dark",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:document.querySelector(+element+).scrollIntoView({block:center}) -> FAILED Error: page.evaluate: SyntaxError: Unexpected token ')'"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "logtrail — a terminal log explorer, frame by frame",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/palette-dark.jpg",
+  "bytes": 110910,
+  "px": "1414x848",
+  "actions_failed": [
+   "eval:document.querySelector(+element+).scrollIntoView({block:center}) -> FAILED Error: page.evaluate: SyntaxError: Unexpected token ')'"
+  ]
+ },
+ {
+  "label": "04-tui/palette-light",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:document.querySelector(+element+).scrollIntoView({block:center}) -> FAILED Error: page.evaluate: SyntaxError: Unexpected token ')'"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "logtrail — a terminal log explorer, frame by frame",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/palette-light.jpg",
+  "bytes": 118045,
+  "px": "1414x848",
+  "actions_failed": [
+   "eval:document.querySelector(+element+).scrollIntoView({block:center}) -> FAILED Error: page.evaluate: SyntaxError: Unexpected token ')'"
+  ]
+ },
+ {
+  "label": "04-tui/keys-legend",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:document.querySelector(+element+).scrollIntoView({block:center}) -> FAILED Error: page.evaluate: SyntaxError: Unexpected token ')'"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "logtrail — a terminal log explorer, frame by frame",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "04-tui/shots/keys-legend.jpg",
+  "bytes": 62741,
+  "px": "1204x670",
+  "actions_failed": [
+   "eval:document.querySelector(+element+).scrollIntoView({block:center}) -> FAILED Error: page.evaluate: SyntaxError: Unexpected token ')'"
+  ]
+ }
+]

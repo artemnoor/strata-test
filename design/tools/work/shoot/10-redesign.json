@@ -1,0 +1,2167 @@
+[
+ {
+  "label": "10-redesign/before-full",
+  "ok": true,
+  "errs": [
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "actions": [],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "Harrow Estuary Authority :: Flood & Tide Information",
+   "stylesheetsMissing": [],
+   "landmarks": "nav",
+   "labelledControlsMissing": [
+    {
+     "tag": "input",
+     "name": "",
+     "ph": "Search"
+    },
+    {
+     "tag": "input",
+     "name": "",
+     "ph": "Email address"
+    }
+   ],
+   "unnamedButtons": [],
+   "imgMissingAlt": [
+    ">"
+   ],
+   "lowContrast": [
+    {
+     "text": "Continue",
+     "size": 13,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "button"
+    },
+    {
+     "text": "Home",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "About Us",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Newsroom",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Careers",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Contact",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Accessibility",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Site Map",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "A-Z",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Freedom of Information",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Modern Slavery",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Text size:",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "span"
+    }
+   ],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/before-full.jpg",
+  "bytes": 233535,
+  "px": "1400x1614",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/after-full",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/after-full.jpg",
+  "bytes": 639751,
+  "px": "1400x4119",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/before-phone",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "Harrow Estuary Authority :: Flood & Tide Information",
+   "stylesheetsMissing": [],
+   "landmarks": "nav",
+   "labelledControlsMissing": [
+    {
+     "tag": "input",
+     "name": "",
+     "ph": "Email address"
+    }
+   ],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [
+    {
+     "text": "Continue",
+     "size": 13,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "button"
+    },
+    {
+     "text": "Home",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "About Us",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Newsroom",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Careers",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Contact",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Accessibility",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Site Map",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "A-Z",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Freedom of Information",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Flood Risk Management & Tidal Navigation",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "span"
+    },
+    {
+     "text": "Flood warning",
+     "size": 11,
+     "ratio": 3.89,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 204, 0)",
+     "bg": "rgb(204, 0, 0)",
+     "sel": "b"
+    }
+   ],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/before-phone.jpg",
+  "bytes": 224882,
+  "px": "962x1614",
+  "actions_failed": [],
+  "hOverflow": 572
+ },
+ {
+  "label": "10-redesign/after-phone",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/after-phone.jpg",
+  "bytes": 646299,
+  "px": "390x9308",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-01b",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#b-faq"
+  ],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "Harrow Estuary Authority :: Flood & Tide Information",
+   "stylesheetsMissing": [],
+   "landmarks": "nav",
+   "labelledControlsMissing": [
+    {
+     "tag": "input",
+     "name": "",
+     "ph": "Email address"
+    }
+   ],
+   "unnamedButtons": [],
+   "imgMissingAlt": [
+    ">"
+   ],
+   "lowContrast": [
+    {
+     "text": "Continue",
+     "size": 13,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "button"
+    },
+    {
+     "text": "03/12",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "10:42",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "4.31",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "04:26",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "1.02",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "22:14",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "4.48",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "16:12",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "0.86",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "7.2",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "CD",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    }
+   ],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-01b.jpg",
+  "bytes": 271598,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-01a",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#status"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-01a.jpg",
+  "bytes": 400581,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-02b",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:[data-sl]"
+  ],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "Harrow Estuary Authority :: Flood & Tide Information",
+   "stylesheetsMissing": [],
+   "landmarks": "nav",
+   "labelledControlsMissing": [
+    {
+     "tag": "input",
+     "name": "",
+     "ph": "Email address"
+    }
+   ],
+   "unnamedButtons": [],
+   "imgMissingAlt": [
+    ">"
+   ],
+   "lowContrast": [
+    {
+     "text": "Continue",
+     "size": 13,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "button"
+    },
+    {
+     "text": "Protecting the Estuary",
+     "size": 19,
+     "ratio": 1.59,
+     "need": 3,
+     "kind": "text",
+     "fg": "rgb(242, 242, 242)",
+     "bg": "rgb(183, 196, 207)",
+     "sel": "h3"
+    },
+    {
+     "text": "Our strategy for the next twenty-five ye",
+     "size": 12,
+     "ratio": 1.53,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(183, 196, 207)",
+     "sel": "p"
+    },
+    {
+     "text": "READ MORE",
+     "size": 11,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "a"
+    },
+    {
+     "text": "Dredging of the Main Channel",
+     "size": 19,
+     "ratio": 2.24,
+     "need": 3,
+     "kind": "text",
+     "fg": "rgb(242, 242, 242)",
+     "bg": "rgb(143, 166, 191)",
+     "sel": "h3"
+    },
+    {
+     "text": "Vessel movements between 06:00 and 18:00",
+     "size": 12,
+     "ratio": 2.16,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(143, 166, 191)",
+     "sel": "p"
+    },
+    {
+     "text": "Improved telemetry delivers observations",
+     "size": 12,
+     "ratio": 3.08,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(111, 138, 168)",
+     "sel": "p"
+    },
+    {
+     "text": "Ninety-two classes took part in the Estu",
+     "size": 12,
+     "ratio": 3.74,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(95, 124, 155)",
+     "sel": "p"
+    },
+    {
+     "text": "03/12/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "The Authority's indicative flood risk ma",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    },
+    {
+     "text": "28/11/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "Notices pursuant to Regulation 14 have b",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    }
+   ],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-02b.jpg",
+  "bytes": 253729,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-02a",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#status"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-02a.jpg",
+  "bytes": 400581,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-03b",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#b-table"
+  ],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "Harrow Estuary Authority :: Flood & Tide Information",
+   "stylesheetsMissing": [],
+   "landmarks": "nav",
+   "labelledControlsMissing": [
+    {
+     "tag": "input",
+     "name": "",
+     "ph": "Email address"
+    }
+   ],
+   "unnamedButtons": [],
+   "imgMissingAlt": [
+    ">"
+   ],
+   "lowContrast": [
+    {
+     "text": "Continue",
+     "size": 13,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "button"
+    },
+    {
+     "text": "03/12",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "10:42",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "4.31",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "04:26",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "1.02",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "22:14",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "4.48",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "16:12",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "0.86",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "7.2",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "CD",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    }
+   ],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-03b.jpg",
+  "bytes": 271598,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-03a",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#tides"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-03a.jpg",
+  "bytes": 313166,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-04b",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#b-nav"
+  ],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "Harrow Estuary Authority :: Flood & Tide Information",
+   "stylesheetsMissing": [],
+   "landmarks": "nav",
+   "labelledControlsMissing": [
+    {
+     "tag": "input",
+     "name": "",
+     "ph": "Email address"
+    }
+   ],
+   "unnamedButtons": [],
+   "imgMissingAlt": [
+    ">"
+   ],
+   "lowContrast": [
+    {
+     "text": "Continue",
+     "size": 13,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "button"
+    },
+    {
+     "text": "Flood warning",
+     "size": 11,
+     "ratio": 3.89,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 204, 0)",
+     "bg": "rgb(204, 0, 0)",
+     "sel": "b"
+    },
+    {
+     "text": "TID/2024/1187",
+     "size": 11,
+     "ratio": 1.03,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(102, 102, 102)",
+     "bg": "rgb(204, 0, 0)",
+     "sel": "b.tid"
+    },
+    {
+     "text": "Protecting the Estuary",
+     "size": 19,
+     "ratio": 1.59,
+     "need": 3,
+     "kind": "text",
+     "fg": "rgb(242, 242, 242)",
+     "bg": "rgb(183, 196, 207)",
+     "sel": "h3"
+    },
+    {
+     "text": "Our strategy for the next twenty-five ye",
+     "size": 12,
+     "ratio": 1.53,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(183, 196, 207)",
+     "sel": "p"
+    },
+    {
+     "text": "READ MORE",
+     "size": 11,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "a"
+    },
+    {
+     "text": "Dredging of the Main Channel",
+     "size": 19,
+     "ratio": 2.24,
+     "need": 3,
+     "kind": "text",
+     "fg": "rgb(242, 242, 242)",
+     "bg": "rgb(143, 166, 191)",
+     "sel": "h3"
+    },
+    {
+     "text": "Vessel movements between 06:00 and 18:00",
+     "size": 12,
+     "ratio": 2.16,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(143, 166, 191)",
+     "sel": "p"
+    },
+    {
+     "text": "Improved telemetry delivers observations",
+     "size": 12,
+     "ratio": 3.08,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(111, 138, 168)",
+     "sel": "p"
+    },
+    {
+     "text": "Ninety-two classes took part in the Estu",
+     "size": 12,
+     "ratio": 3.74,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(95, 124, 155)",
+     "sel": "p"
+    },
+    {
+     "text": "03/12/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "The Authority's indicative flood risk ma",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    }
+   ],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-04b.jpg",
+  "bytes": 316714,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-04a",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:.nav"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-04a.jpg",
+  "bytes": 390444,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-05b",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#b-news"
+  ],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "Harrow Estuary Authority :: Flood & Tide Information",
+   "stylesheetsMissing": [],
+   "landmarks": "nav",
+   "labelledControlsMissing": [
+    {
+     "tag": "input",
+     "name": "",
+     "ph": "Email address"
+    }
+   ],
+   "unnamedButtons": [],
+   "imgMissingAlt": [
+    ">"
+   ],
+   "lowContrast": [
+    {
+     "text": "Continue",
+     "size": 13,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "button"
+    },
+    {
+     "text": "03/12/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "The Authority's indicative flood risk ma",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    },
+    {
+     "text": "28/11/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "Notices pursuant to Regulation 14 have b",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    },
+    {
+     "text": "21/11/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "Training is provided. Monitors are requi",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    },
+    {
+     "text": "14/11/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "Grants of up to £5,000 are available for",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    },
+    {
+     "text": "03/12",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "10:42",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "4.31",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    }
+   ],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-05b.jpg",
+  "bytes": 308948,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-05a",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#news"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-05a.jpg",
+  "bytes": 268795,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-06b",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#b-side"
+  ],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "Harrow Estuary Authority :: Flood & Tide Information",
+   "stylesheetsMissing": [],
+   "landmarks": "nav",
+   "labelledControlsMissing": [
+    {
+     "tag": "input",
+     "name": "",
+     "ph": "Email address"
+    }
+   ],
+   "unnamedButtons": [],
+   "imgMissingAlt": [
+    ">"
+   ],
+   "lowContrast": [
+    {
+     "text": "Continue",
+     "size": 13,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "button"
+    },
+    {
+     "text": "03/12/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "The Authority's indicative flood risk ma",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    },
+    {
+     "text": "28/11/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "Notices pursuant to Regulation 14 have b",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    },
+    {
+     "text": "21/11/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "Training is provided. Monitors are requi",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    },
+    {
+     "text": "14/11/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "Grants of up to £5,000 are available for",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    },
+    {
+     "text": "03/12",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "10:42",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    },
+    {
+     "text": "4.31",
+     "size": 10,
+     "ratio": 2.65,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(244, 247, 250)",
+     "sel": "td"
+    }
+   ],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-06b.jpg",
+  "bytes": 310073,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-06a",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:.rail"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-06a.jpg",
+  "bytes": 313166,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-07b",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#b-banner"
+  ],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "Harrow Estuary Authority :: Flood & Tide Information",
+   "stylesheetsMissing": [],
+   "landmarks": "nav",
+   "labelledControlsMissing": [
+    {
+     "tag": "input",
+     "name": "",
+     "ph": "Email address"
+    }
+   ],
+   "unnamedButtons": [],
+   "imgMissingAlt": [
+    ">"
+   ],
+   "lowContrast": [
+    {
+     "text": "Continue",
+     "size": 13,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "button"
+    },
+    {
+     "text": "Flood warning",
+     "size": 11,
+     "ratio": 3.89,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 204, 0)",
+     "bg": "rgb(204, 0, 0)",
+     "sel": "b"
+    },
+    {
+     "text": "TID/2024/1187",
+     "size": 11,
+     "ratio": 1.03,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(102, 102, 102)",
+     "bg": "rgb(204, 0, 0)",
+     "sel": "b.tid"
+    },
+    {
+     "text": "Protecting the Estuary",
+     "size": 19,
+     "ratio": 1.59,
+     "need": 3,
+     "kind": "text",
+     "fg": "rgb(242, 242, 242)",
+     "bg": "rgb(183, 196, 207)",
+     "sel": "h3"
+    },
+    {
+     "text": "Our strategy for the next twenty-five ye",
+     "size": 12,
+     "ratio": 1.53,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(183, 196, 207)",
+     "sel": "p"
+    },
+    {
+     "text": "READ MORE",
+     "size": 11,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "a"
+    },
+    {
+     "text": "Dredging of the Main Channel",
+     "size": 19,
+     "ratio": 2.24,
+     "need": 3,
+     "kind": "text",
+     "fg": "rgb(242, 242, 242)",
+     "bg": "rgb(143, 166, 191)",
+     "sel": "h3"
+    },
+    {
+     "text": "Vessel movements between 06:00 and 18:00",
+     "size": 12,
+     "ratio": 2.16,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(143, 166, 191)",
+     "sel": "p"
+    },
+    {
+     "text": "Improved telemetry delivers observations",
+     "size": 12,
+     "ratio": 3.08,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(111, 138, 168)",
+     "sel": "p"
+    },
+    {
+     "text": "Ninety-two classes took part in the Estu",
+     "size": 12,
+     "ratio": 3.74,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(238, 238, 238)",
+     "bg": "rgb(95, 124, 155)",
+     "sel": "p"
+    },
+    {
+     "text": "03/12/2024",
+     "size": 10,
+     "ratio": 2.32,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(170, 170, 170)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "div.dt"
+    },
+    {
+     "text": "The Authority's indicative flood risk ma",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "p"
+    }
+   ],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-07b.jpg",
+  "bytes": 302487,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-07a",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#status"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-07a.jpg",
+  "bytes": 400581,
+  "px": "2800x1520",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/c-08b",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 0,
+   "lang": "en",
+   "title": "Harrow Estuary Authority :: Flood & Tide Information",
+   "stylesheetsMissing": [],
+   "landmarks": "nav",
+   "labelledControlsMissing": [
+    {
+     "tag": "input",
+     "name": "",
+     "ph": "Email address"
+    }
+   ],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [
+    {
+     "text": "Continue",
+     "size": 13,
+     "ratio": 3.84,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(204, 102, 0)",
+     "sel": "button"
+    },
+    {
+     "text": "Home",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "About Us",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Newsroom",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Careers",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Contact",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Accessibility",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Site Map",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "A-Z",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Freedom of Information",
+     "size": 10,
+     "ratio": 4,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(119, 119, 119)",
+     "bg": "rgb(242, 242, 242)",
+     "sel": "a"
+    },
+    {
+     "text": "Flood Risk Management & Tidal Navigation",
+     "size": 11,
+     "ratio": 2.85,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(153, 153, 153)",
+     "bg": "rgb(255, 255, 255)",
+     "sel": "span"
+    },
+    {
+     "text": "Flood warning",
+     "size": 11,
+     "ratio": 3.89,
+     "need": 4.5,
+     "kind": "text",
+     "fg": "rgb(255, 204, 0)",
+     "bg": "rgb(204, 0, 0)",
+     "sel": "b"
+    }
+   ],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-08b.jpg",
+  "bytes": 167182,
+  "px": "780x1688",
+  "actions_failed": [],
+  "hOverflow": 572
+ },
+ {
+  "label": "10-redesign/c-08a",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/c-08a.jpg",
+  "bytes": 167158,
+  "px": "780x1688",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/masthead",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "10 · Redesign: the estuary portal, before and after",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/masthead.jpg",
+  "bytes": 378455,
+  "px": "2800x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/measures",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#measures"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "10 · Redesign: the estuary portal, before and after",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/measures.jpg",
+  "bytes": 394802,
+  "px": "2800x2600",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/pages",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#pages"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "10 · Redesign: the estuary portal, before and after",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/pages.jpg",
+  "bytes": 509415,
+  "px": "2800x2400",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/log1",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#ch-1"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "10 · Redesign: the estuary portal, before and after",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/log1.jpg",
+  "bytes": 425124,
+  "px": "2800x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/log2",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#ch-10"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "10 · Redesign: the estuary portal, before and after",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/log2.jpg",
+  "bytes": 404930,
+  "px": "2800x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/log3",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#ch-16"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "10 · Redesign: the estuary portal, before and after",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/log3.jpg",
+  "bytes": 417618,
+  "px": "2800x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/kept",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#kept"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "10 · Redesign: the estuary portal, before and after",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/kept.jpg",
+  "bytes": 571451,
+  "px": "2800x2000",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/method",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#method"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "10 · Redesign: the estuary portal, before and after",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/method.jpg",
+  "bytes": 403725,
+  "px": "2800x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/full",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "10 · Redesign: the estuary portal, before and after",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/full.jpg",
+  "bytes": 3405858,
+  "px": "1400x27083",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/phone",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "10 · Redesign: the estuary portal, before and after",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/phone.jpg",
+  "bytes": 168533,
+  "px": "780x1688",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/phone-tides",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "reveal:#tideTable"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/phone-tides.jpg",
+  "bytes": 100426,
+  "px": "780x1688",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/phone-top",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "10-redesign/shots/phone-top.jpg",
+  "bytes": 167158,
+  "px": "780x1688",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/after-print",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/after-print.jpg",
+  "bytes": 528925,
+  "px": "1400x3645",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/gauge",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "click:#ckMin",
+   "click:#ckDone"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/gauge.jpg",
+  "bytes": 33402,
+  "px": "860x282",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/tides-curve",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "click:#ckMin",
+   "click:#ckDone"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/tides-curve.jpg",
+  "bytes": 145555,
+  "px": "1572x1208",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/notices-states",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "click:#ckMin",
+   "click:#ckDone"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/notices-states.jpg",
+  "bytes": 259545,
+  "px": "1572x1498",
+  "actions_failed": []
+ },
+ {
+  "label": "10-redesign/rail-alert",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "click:#ckMin",
+   "click:#ckDone"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Flood warning for Harrowmouth — Harrow Estuary Authority",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "10-redesign/shots/rail-alert.jpg",
+  "bytes": 47085,
+  "px": "600x580",
+  "actions_failed": []
+ }
+]

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27><rect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%230a0d14%27/><path d=%27M1 11q2.5-3 4.5 0t4.5 0 5-1%27 fill=%27none%27 stroke=%27%238ee8ff%27 stroke-width=%271.6%27/><circle cx=%2711.5%27 cy=%274.5%27 r=%272.2%27 fill=%27none%27 stroke=%27%23ff3fa4%27 stroke-width=%271.4%27/></svg>">
+<title>strata-test — browser lab: five games, six graphics experiments</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5.3.0/index.css">
+<style>
+:root{--ink:#eaf6ff;--dim:#8ba0b4;--cyan:#8ee8ff;--amber:#ffb45c;--bg:#04060a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+  radial-gradient(120% 80% at 50% 0%, #101c2c 0%, #070b12 45%, #04060a 100%) #04060a;
+  color:var(--ink);font-family:"Press Start 2P",monospace;font-size:10px;line-height:1.9;
+  -webkit-font-smoothing:antialiased}
+main{max-width:1000px;margin:0 auto;padding:46px 22px 60px}
+h1{font-size:21px;margin:0 0 10px;letter-spacing:2px;color:#fff;
+  text-shadow:0 0 10px rgba(142,232,255,.5),0 0 34px rgba(53,208,255,.28)}
+p.lead{color:var(--dim);margin:0 0 30px;font-size:9px}
+a.shelf{display:block;text-decoration:none;color:inherit;border:1px solid rgba(142,232,255,.18);
+  background:linear-gradient(180deg,rgba(16,28,44,.92),rgba(6,10,16,.94));padding:18px;margin-bottom:16px;
+  transition:transform .12s, box-shadow .12s, border-color .12s}
+a.shelf:hover{transform:translateY(-3px);border-color:rgba(142,232,255,.5);
+  box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 22px rgba(53,208,255,.22)}
+a.shelf h2{font-size:14px;margin:0 0 6px;color:var(--cyan);letter-spacing:1px}
+a.shelf p{color:var(--dim);font-size:9px;margin:0 0 10px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs img{width:120px;height:70px;object-fit:cover;border:1px solid rgba(142,232,255,.14)}
+kbd{display:inline-block;border:1px solid rgba(142,232,255,.45);border-bottom-width:2px;border-radius:3px;
+  padding:2px 5px;font-size:7px;color:var(--cyan);background:rgba(53,208,255,.08)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:7px;color:var(--dim)}
+footer{margin-top:30px;border-top:1px solid rgba(142,232,255,.14);padding-top:14px;font-size:8px;color:var(--dim)}
+footer a{color:var(--cyan)}
+code{color:var(--amber)}
+.scan{pointer-events:none;position:fixed;inset:0;z-index:60;mix-blend-mode:overlay;
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,0) 1px 3px)}
+</style>
+</head>
+<body>
+<div class="scan"></div>
+<main>
+  <h1>STRATA TEST — BROWSER LAB</h1>
+  <p class="lead">Sixteen three.js things, eleven design briefs and five pieces of eye candy in plain
+  static files: no build step, no npm, no server. Pinned CDN
+  importmap (three 0.170.0, lil-gui 0.19.2, Rapier 0.14.0), ES modules, one folder per thing. Built by
+  Strata running pi headless, one task per build, each verified in headless Chromium. Experiment 6,
+  the medieval city diorama, is the Strata FP4 visual challenge: built, screenshotted, looked at and
+  fixed in a visual pass, with the log in its README.</p>
+
+  <a class="shelf" href="games/index.html">
+    <h2>FIVE GAMES →</h2>
+    <p>Breakout, runner, marble maze, tower defense, flight — on one shared arcade kit: CRT bezel,
+    procedural textures, particles, bloom, WebAudio, HUD in a pixel face.</p>
+    <div class="row"><kbd>games/</kbd> published at <code>/games/</code> · hub of cabinets · scores, sound, restart</div>
+  </a>
+
+  <a class="shelf" href="experiments/index.html">
+    <h2>SIX GRAPHICS EXPERIMENTS →</h2>
+    <p>GPU water, voxel demolition, tearing cloth, GPU flocking, volumetric fire, and a whole medieval
+    city on a floating chunk of earth — motion and graphics pieces with a control panel, a quality
+    preset and interaction hints on every page.</p>
+    <div class="thumbs">
+      <img src="experiments/1-water/shots/hero.jpg" alt="GPU water: waves, floating crates, spray" loading="lazy">
+      <img src="experiments/2-voxel-demolition/shots/hero.jpg" alt="Voxel wall with a shell hole and debris" loading="lazy">
+      <img src="experiments/3-cloth-tearing/shots/hero.jpg" alt="Flag streaming on a pole in the wind" loading="lazy">
+      <img src="experiments/4-gpu-flocking/shots/hero.jpg" alt="Flock of boids around glowing spheres" loading="lazy">
+      <img src="experiments/5-volumetric-fire/shots/hero.jpg" alt="Raymarched campfire with embers" loading="lazy">
+      <img src="experiments/6-medieval-diorama/shots/hero.jpg" alt="Medieval walled city diorama on a cut-away earth chunk: keep, minster, market, windmill, river waterfall" loading="lazy">
+    </div>
+    <div class="row"><kbd>experiments/</kbd> published at <code>/experiments/</code> · measured table in <code>experiments/README.md</code></div>
+  </a>
+
+  <a class="shelf" href="design/index.html">
+    <h2>DESIGN GALLERY — ELEVEN BRIEFS →</h2>
+    <p>Plain static pages built to written briefs and judged with measurements: a landing
+    page, a depot control tower, a nine-screen offline app, a terminal tool, a design
+    system, an identity, thirty years of estuary data, a six-step grant form, a motion
+    system, a flood portal redesigned against its own numbers, and one page in nine
+    visual styles. Screenshots, a console and contrast audit, a self-critique and scores
+    on every one.</p>
+    <div class="thumbs">
+      <img src="design/thumbs/11-styles.jpg" alt="One product page set in four different visual styles, side by side" loading="lazy">
+      <img src="design/thumbs/07-dataviz.jpg" alt="A tide-gauge chart with a flood line and annotated peak" loading="lazy">
+      <img src="design/thumbs/04-tui.jpg" alt="A terminal log tail with a filter bar and a selected row" loading="lazy">
+      <img src="design/thumbs/03-mobile.jpg" alt="A phone screen: today's birding log with counts" loading="lazy">
+      <img src="design/thumbs/06-identity.jpg" alt="An identity page masthead with a serif wordmark and mono captions" loading="lazy">
+    </div>
+    <div class="row"><kbd>design/</kbd> published at <code>/design/</code> · scores, verdict and the two audit blind spots in <code>design/README.md</code></div>
+  </a>
+
+  <a class="shelf" href="eyecandy/index.html">
+    <h2>EYE CANDY — FIVE PAGES THAT EXIST TO BE LOOKED AT →</h2>
+    <p>Aurora over a mirrored frozen lake, soap bubbles coloured by thin-film interference, two hundred
+    thousand points of GPU dust, jellyfish lighting themselves up in the deep, and a kaleidoscope fed by
+    its own afterimage. No simulation to solve and nothing to win: a shader, a subject and a grade each,
+    with a control panel, a quality preset and a headless check on every one.</p>
+    <div class="thumbs">
+      <img src="eyecandy/1-aurora/shots/hero.jpg" alt="Aurora curtains above a pine shore, mirrored in a frozen lake" loading="lazy">
+      <img src="eyecandy/2-iridescence/shots/hero.jpg" alt="Soap bubbles marbled with interference colour" loading="lazy">
+      <img src="eyecandy/3-nebula/shots/hero.jpg" alt="A nebula of glowing points with a core star" loading="lazy">
+      <img src="eyecandy/4-bioluminescence/shots/hero.jpg" alt="Jellyfish under shafts of light" loading="lazy">
+      <img src="eyecandy/5-kaleido/shots/hero.jpg" alt="A fourteen-fold kaleidoscope" loading="lazy">
+    </div>
+    <div class="row"><kbd>eyecandy/</kbd> published at <code>/eyecandy/</code> · measured table in <code>eyecandy/README.md</code></div>
+  </a>
+
+  <a class="shelf" href="tui/index.html">
+    <h2>TUI — SIX TERMINAL APPS ON ONE CHARACTER GRID →</h2>
+    <p>A system monitor with per-core bars and a killable process table, a three-column mail reader that
+    replies and deletes, a file manager with a git index next to it, a music player whose spectrum reads
+    its own WebAudio graph, a services-and-logs board that is genuinely live, and a modal editor with
+    modes, operators, undo and an ex line. Six jobs, six layouts, six palettes and six box-drawing
+    dialects on one static kit: keys do the work, a chip row under the grid repeats the main ones for
+    a phone, rows and tabs are tappable and text fields are real inputs, and a
+    headless pass drives the keyboard and reads the state back at desktop and phone widths.</p>
+    <div class="thumbs">
+      <img src="tui/1-monitor/shots/1-monitor-desktop.jpg" alt="System monitor: per-core load bars, memory, network sparklines and a process table" loading="lazy">
+      <img src="tui/2-mail/shots/2-mail-desktop.jpg" alt="Mail reader: folders, a thread list and a reader pane with headers" loading="lazy">
+      <img src="tui/3-files/shots/3-files-desktop.jpg" alt="File manager: a tree with git status glyphs, a preview and a staging panel" loading="lazy">
+      <img src="tui/4-player/shots/4-player-desktop.jpg" alt="Music player: playlist, block-art sleeve, up-next queue and a spectrum" loading="lazy">
+      <img src="tui/5-ops/shots/5-ops-desktop.jpg" alt="Ops board: service tiles with sparklines, a log stream and an alert panel" loading="lazy">
+      <img src="tui/6-editor/shots/6-editor-desktop.jpg" alt="Modal editor: tabs, a gutter, a highlighted buffer, diagnostics and a status line" loading="lazy">
+    </div>
+    <div class="row"><kbd>tui/</kbd> published at <code>/tui/</code> · the six designs and what the grid cost in <code>tui/README.md</code></div>
+  </a>
+
+  <footer>
+    Each page is checked in headless Chromium (software renderer on this box, so the FPS numbers are a
+    floor): console, page and network errors, an interaction driven from the harness into the page's own
+    <code>window.experiment</code> hook, and FPS sampled before and after it.
+    The checkers are <code>games/tools/verify.mjs</code>, <code>experiments/tools/check.mjs</code>,
+    <code>design/tools/shoot.mjs</code>, <code>eyecandy/tools/check.mjs</code> and
+    and <code>tui/tools/check.mjs</code> (screenshots plus a console, contrast, landmark, control-name and
+    overflow audit; the two things it used to be blind to are written down in
+    <code>design/README.md</code>). The TUI checker is a different shape of check: keys, taps and poses
+    driven into the page, its own <code>state()</code> read back to prove they landed, and every glyph it
+    draws measured against the loaded face, because a font that falls back silently breaks a character
+    grid.
+    <br><br>Source: <a href="https://github.com/artemnoor/strata-test">artemnoor/strata-test</a>.
+    Built by Strata, running pi headless; experiment 6 built by Strata FP4.
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27><rect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%230a0d14%27/><rect x=%272%27 y=%273%27 width=%2712%27 height=%278%27 rx=%271.5%27 fill=%27none%27 stroke=%27%23ff3fa4%27 stroke-width=%271.5%27/><rect x=%276%27 y=%2712%27 width=%274%27 height=%272%27 fill=%27%238ee8ff%27/></svg>" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <title>3D Breakout</title>
+  <link rel="stylesheet" href="../shared/hud.css" />
+  <link rel="stylesheet" href="../shared/crt.css" />
+  <link rel="stylesheet" href="../shared/touch.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <div id="hud" class="hud">
+    <span class="label">Score</span><span id="score" class="value">0</span>
+    <span class="label">Lives</span><span id="lives" class="lives">&#9681;&#9681;&#9681;</span>
+    <span class="label">Bricks</span><span id="bricks" class="value">48</span>
+    <span id="fps" class="hud-fps"></span>
+    <p id="message" class="hud-msg">3D Breakout</p>
+    <p id="hint" class="hud-hint blink">Space to start</p>
+  </div>
+  <div class="hud-controls">
+    <span class="hud-key">&#9664;</span><span class="hud-key">&#9654;</span> move
+    <span class="hud-key">Space</span> launch
+    <span class="hud-key">M</span> sound
+    <span class="hud-key">C</span> crt
+  </div>
+  <div id="stage"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+[
+ {
+  "label": "02-dashboard/light",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "02-dashboard/shots/light.jpg",
+  "bytes": 356846,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/dark",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "click:#theme"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "02-dashboard/shots/dark.jpg",
+  "bytes": 332275,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/full",
+  "ok": true,
+  "errs": [],
+  "actions": [],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "02-dashboard/shots/full.jpg",
+  "bytes": 210106,
+  "px": "1440x1523",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/dark-full",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "click:#theme"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "02-dashboard/shots/dark-full.jpg",
+  "bytes": 225962,
+  "px": "1440x1523",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/chart-hover",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "hover:#area"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "02-dashboard/shots/chart-hover.jpg",
+  "bytes": 355922,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/compare-off",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:const s=document.getElementById('compare'); s.value='compare: no comparison'; s.dispatchEvent(new Event('change'));"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "02-dashboard/shots/compare-off.jpg",
+  "bytes": 353807,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/filtered",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:(()=>{if(document.documentElement.dataset.theme===\"dark\")document.getElementById(\"theme\").click()})()",
+   "click:#depotChecks input[value=awl]",
+   "click:#depotChecks input[value=stk]",
+   "type:#q:hall"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "02-dashboard/shots/filtered.jpg",
+  "bytes": 344523,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/sorted-buses",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:(()=>{if(document.documentElement.dataset.theme===\"dark\")document.getElementById(\"theme\").click()})()",
+   "click:th button.sort[data-key=buses]",
+   "eval:document.getElementById('table').scrollIntoView({block:'start'}); window.scrollBy(0,-70)"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "02-dashboard/shots/sorted-buses.jpg",
+  "bytes": 322327,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/compact",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:(()=>{if(document.documentElement.dataset.theme===\"dark\")document.getElementById(\"theme\").click()})()",
+   "click:#density",
+   "eval:document.getElementById('table').scrollIntoView({block:'start'}); window.scrollBy(0,-70)"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "02-dashboard/shots/compact.jpg",
+  "bytes": 329186,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/empty",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:(()=>{if(document.documentElement.dataset.theme===\"dark\")document.getElementById(\"theme\").click()})()",
+   "eval:document.querySelectorAll('#depotChecks input').forEach(i=>{i.checked=false;i.dispatchEvent(new Event('change',{bubbles:true}))})",
+   "eval:document.getElementById('table').scrollIntoView({block:'center'})"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "02-dashboard/shots/empty.jpg",
+  "bytes": 237214,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/toast",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "click:#export"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "02-dashboard/shots/toast.jpg",
+  "bytes": 361763,
+  "px": "2880x1800",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/phone",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "click:#theme"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "02-dashboard/shots/phone.jpg",
+  "bytes": 131970,
+  "px": "390x2948",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/phone-drawer",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:(()=>{if(document.documentElement.dataset.theme===\"dark\")document.getElementById(\"theme\").click()})()",
+   "click:#drawer"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "none"
+  },
+  "jpg": "02-dashboard/shots/phone-drawer.jpg",
+  "bytes": 73625,
+  "px": "780x1688",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/phone-top",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:(()=>{if(document.documentElement.dataset.theme===\"dark\")document.getElementById(\"theme\").click()})()"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "02-dashboard/shots/phone-top.jpg",
+  "bytes": 85666,
+  "px": "780x1688",
+  "actions_failed": []
+ },
+ {
+  "label": "02-dashboard/phone-table",
+  "ok": true,
+  "errs": [],
+  "actions": [
+   "eval:(()=>{if(document.documentElement.dataset.theme===\"dark\")document.getElementById(\"theme\").click()})()",
+   "eval:document.getElementById('table').scrollIntoView({block:'start'}); window.scrollBy(0,-60)"
+  ],
+  "audit": {
+   "h1": 1,
+   "lang": "en",
+   "title": "Gridwatch — depot load, Sunday 19 October",
+   "stylesheetsMissing": [],
+   "landmarks": "header+main+footer+nav+aside",
+   "labelledControlsMissing": [],
+   "unnamedButtons": [],
+   "imgMissingAlt": [],
+   "lowContrast": [],
+   "focusRing": "outline"
+  },
+  "jpg": "02-dashboard/shots/phone-table.jpg",
+  "bytes": 94763,
+  "px": "780x1688",
+  "actions_failed": []
+ }
+]
