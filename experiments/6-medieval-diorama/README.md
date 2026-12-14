@@ -106,11 +106,11 @@ by `Kit` (`plaster`, `stone`, `roof`, `timber`, `cobble`, `dirt`, `field`, `past
 The default seed `731942` ("Frostfell"): **68 houses, 19 fields, 98 trees, 1 stone bridge, 1 timber
 footbridge, 2 water gates, 7 wall towers + 4 gatehouses = 11 towers, 6 waving banners, 23 torches,
 13 smoking chimneys, 8 night point lights, 191,394 triangles** and **105 draw calls** across the
-shadow map, bloom, tilt-shift, flags, water, sky and all 20 walkers, 3 carts, 15 birds, sails, smoke
+shadow map, bloom, tilt-shift, flags, water, sky and all 21 walkers, 3 carts, 15 birds, sails, smoke
 and dust (measured from `renderer.info` with autoReset off).
 
 Small life: 13 chimney smoke emitters rebuilt from the actual chimney tops, drifting mist at the
-waterfall foot, 20 walkers on the gate roads, ring, plaza promenade, minster lane and keep ramp,
+waterfall foot, 21 walkers on the gate roads, ring, plaza promenade, minster lane and keep ramp,
 3 horse-drawn carts (hay, barrels, sacks), a flock of 15 flapping birds circling above the roofs,
 the windmill's four sails turning, vertex-shader banners, fireflies at night, flickering flame
 sprites and 8 warm point lights at selected cressets.
