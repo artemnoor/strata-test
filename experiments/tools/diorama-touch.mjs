@@ -63,7 +63,7 @@ for (let i = 1; i <= 8; i++) { await touch("touchMove", [[165 - i * 7, 600], [22
 await touch("touchEnd", []);
 await page.waitForTimeout(900);
 const afterPinch = await snap();
-await page.screenshot({ path: join(process.env.SHOT_DIR ?? join(target, "shots"), "touch-after.jpg"), type: "jpeg", quality: 78 });
+if (process.env.SHOT_DIR) await page.screenshot({ path: join(process.env.SHOT_DIR, "touch-after.jpg"), type: "jpeg", quality: 78 });
 
 const orbitOk = before.autoRotate === true && afterOrbit.autoRotate === false && Math.abs(afterOrbit.azimuth - before.azimuth) > 4;
 const pinchOk = Math.abs(afterPinch.distance - afterOrbit.distance) > 0.5;
